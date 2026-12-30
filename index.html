@@ -39,25 +39,74 @@
       transition-timing-function: ease;
     }
 
-    /* Full-Page Base Background */
-    body.datacenter-page {
-      background:
-        radial-gradient(ellipse 80% 50% at 75% 20%, rgba(14, 165, 233, 0.14), transparent 65%),
-        radial-gradient(ellipse 65% 45% at 15% 80%, rgba(16, 185, 129, 0.09), transparent 60%),
-        linear-gradient(180deg, #040a17 0%, #071326 50%, #040915 100%);
-      background-attachment: fixed;
+    /* Explicit dark/light navbar background so it always stays crisp */
+    #navbar {
+      background-color: rgba(255, 255, 255, 0.92);
+    }
+    html.dark #navbar {
+      background-color: rgba(5, 13, 30, 0.92);
     }
 
-    html:not(.dark) body.datacenter-page {
-      background:
-        radial-gradient(ellipse 80% 50% at 75% 20%, rgba(37, 99, 235, 0.12), transparent 65%),
-        linear-gradient(180deg, #e8eef7 0%, #f1f5fb 50%, #e5ecf6 100%);
-      background-attachment: fixed;
+    /* Subtle Tech Dot-Matrix & Blueprint Grid (Theme-aware) */
+    .bg-tech-dots {
+      background-image: radial-gradient(rgba(37, 99, 235, 0.14) 1px, transparent 1px);
+      background-size: 24px 24px;
+    }
+    html.dark .bg-tech-dots {
+      background-image: radial-gradient(rgba(56, 189, 248, 0.12) 1px, transparent 1px);
+      background-size: 24px 24px;
     }
 
-    /* Full-Page Fixed Data Center Canvas */
+    .bg-tech-grid {
+      background-image:
+        linear-gradient(to right, rgba(15, 23, 42, 0.045) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(15, 23, 42, 0.045) 1px, transparent 1px);
+      background-size: 40px 40px;
+    }
+    html.dark .bg-tech-grid {
+      background-image:
+        linear-gradient(to right, rgba(56, 189, 248, 0.055) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(56, 189, 248, 0.055) 1px, transparent 1px);
+      background-size: 40px 40px;
+    }
+
+    /* Subtle Ambient Glow Orbs behind sections (never blocks clicks or theme switching) */
+    .ambient-orb {
+      position: absolute;
+      border-radius: 9999px;
+      pointer-events: none;
+      filter: blur(80px);
+      z-index: 0;
+      opacity: 0.45;
+    }
+    .ambient-orb-blue {
+      background: radial-gradient(circle, rgba(37, 99, 235, 0.28) 0%, rgba(37, 99, 235, 0) 70%);
+    }
+    .ambient-orb-cyan {
+      background: radial-gradient(circle, rgba(14, 165, 233, 0.24) 0%, rgba(14, 165, 233, 0) 70%);
+    }
+    html.dark .ambient-orb-blue {
+      background: radial-gradient(circle, rgba(37, 99, 235, 0.34) 0%, rgba(37, 99, 235, 0) 70%);
+    }
+    html.dark .ambient-orb-cyan {
+      background: radial-gradient(circle, rgba(56, 189, 248, 0.22) 0%, rgba(56, 189, 248, 0) 70%);
+    }
+
+    /* Glowing Section Divider */
+    .section-divider {
+      position: relative;
+      height: 1px;
+      width: 100%;
+      background: linear-gradient(90deg, transparent 0%, rgba(37, 99, 235, 0.35) 50%, transparent 100%);
+      pointer-events: none;
+    }
+    html.dark .section-divider {
+      background: linear-gradient(90deg, transparent 0%, rgba(56, 189, 248, 0.45) 50%, transparent 100%);
+    }
+
+    /* Hero-Only 3D Data Center Canvas */
     #datacenter-canvas {
-      position: fixed;
+      position: absolute;
       inset: 0;
       width: 100%;
       height: 100%;
@@ -65,33 +114,26 @@
       pointer-events: none;
     }
 
-    /* Balanced Soft Overlay: racks stay clearly visible while text stays effortless to read */
+    /* Dark readable scrim over Hero aisle so text is always comfortable to read */
     #datacenter-overlay {
-      position: fixed;
+      position: absolute;
       inset: 0;
       z-index: 1;
       pointer-events: none;
-      background: linear-gradient(
-        180deg,
-        rgba(4, 10, 22, 0.54) 0%,
-        rgba(4, 10, 22, 0.60) 50%,
-        rgba(4, 10, 22, 0.64) 100%
-      );
-    }
-
-    html:not(.dark) #datacenter-overlay {
-      background: linear-gradient(
-        180deg,
-        rgba(241, 245, 249, 0.70) 0%,
-        rgba(241, 245, 249, 0.74) 50%,
-        rgba(241, 245, 249, 0.76) 100%
-      );
-    }
-
-    /* Keep all UI above the fixed canvas */
-    header, main {
-      position: relative;
-      z-index: 10;
+      background:
+        linear-gradient(
+          90deg,
+          rgba(2, 6, 17, 0.84) 0%,
+          rgba(2, 6, 17, 0.68) 45%,
+          rgba(2, 6, 17, 0.38) 78%,
+          rgba(2, 6, 17, 0.56) 100%
+        ),
+        linear-gradient(
+          180deg,
+          rgba(2, 6, 17, 0.55) 0%,
+          rgba(2, 6, 17, 0.25) 50%,
+          rgba(2, 6, 17, 0.68) 100%
+        );
     }
 
     /* 1. Top Scroll Progress Bar */
@@ -115,9 +157,6 @@
       margin-left: 3px;
       vertical-align: -0.15em;
       animation: blinkCursor 0.85s steps(1) infinite;
-    }
-    html:not(.dark) .typewriter-cursor {
-      background-color: #2563eb;
     }
     @keyframes blinkCursor {
       0%, 49% { opacity: 1; }
@@ -169,7 +208,10 @@
     }
     .spotlight-card:hover {
       transform: translateY(-2px);
-      box-shadow: 0 12px 28px -12px rgba(0, 0, 0, 0.45);
+      box-shadow: 0 12px 28px -12px rgba(15, 23, 42, 0.18);
+    }
+    .dark .spotlight-card:hover {
+      box-shadow: 0 12px 28px -12px rgba(0, 0, 0, 0.55);
     }
     .spotlight-card:hover::before {
       opacity: 1;
@@ -216,15 +258,23 @@
       #mobile-menu,
       #datacenter-canvas,
       #datacenter-overlay,
+      .ambient-orb,
+      .section-divider,
       #back-to-top,
       #toast,
       .no-print {
         display: none !important;
       }
-      body, html, body.datacenter-page {
+      .bg-tech-dots, .bg-tech-grid {
+        background-image: none !important;
+      }
+      body, html {
         background: #ffffff !important;
         color: #0b1f3a !important;
         font-size: 10pt;
+      }
+      #hero {
+        background: #ffffff !important;
       }
       h1, h2, h3, p, span, div, li {
         color: #0b1f3a !important;
@@ -249,17 +299,13 @@
     }
   </style>
 </head>
-<body class="datacenter-page text-slate-900 dark:text-slate-100 font-sans antialiased selection:bg-[#2563eb] selection:text-white">
-
-  <!-- Full-Page Data Center Server Racks & Switch LEDs Canvas -->
-  <canvas id="datacenter-canvas" aria-hidden="true"></canvas>
-  <div id="datacenter-overlay" aria-hidden="true"></div>
+<body class="bg-white dark:bg-[#060d1a] text-slate-900 dark:text-slate-100 font-sans antialiased selection:bg-[#2563eb] selection:text-white">
 
   <!-- 1. Top Scroll Progress Bar -->
   <div id="scroll-progress" aria-hidden="true"></div>
 
   <!-- 3. Glassmorphism Sticky Navbar with Scroll Spy -->
-  <header id="navbar" class="sticky top-0 z-50 bg-white/85 dark:bg-[#050d1e]/82 backdrop-blur-md border-b border-transparent">
+  <header id="navbar" class="sticky top-0 z-50 bg-white/90 dark:bg-[#050d1e]/90 backdrop-blur-md border-b border-transparent">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="flex items-center justify-between min-h-[68px] py-2.5 gap-4">
         <!-- Brand Mark -->
@@ -289,7 +335,7 @@
         <!-- Actions: Theme Toggle + CTA + Mobile Menu -->
         <div class="flex items-center gap-2 sm:gap-3">
           <!-- 4. Dark / Light Mode Toggle -->
-          <button id="theme-toggle" type="button" aria-label="Toggle dark/light mode" title="Toggle Dark/Light Mode" class="p-2.5 rounded-xl border border-slate-200 dark:border-white/15 bg-slate-100/90 dark:bg-white/10 text-slate-700 dark:text-amber-300 hover:bg-slate-200 dark:hover:bg-white/20 transition-colors no-print">
+          <button id="theme-toggle" type="button" aria-label="Toggle dark/light mode" title="Toggle Dark/Light Mode" class="p-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-100 dark:bg-slate-800/90 text-slate-700 dark:text-amber-300 hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors no-print">
             <!-- Sun Icon (shown in Dark Mode) -->
             <svg class="w-4 h-4 hidden dark:block" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"></path>
@@ -305,7 +351,7 @@
           </a>
 
           <!-- Mobile Hamburger -->
-          <button id="menu-btn" type="button" aria-label="Open navigation menu" class="md:hidden inline-flex items-center justify-center p-2.5 rounded-xl border border-slate-200 dark:border-white/20 text-slate-700 dark:text-slate-100 hover:bg-slate-100 dark:hover:bg-white/10 transition-colors no-print">
+          <button id="menu-btn" type="button" aria-label="Open navigation menu" class="md:hidden inline-flex items-center justify-center p-2.5 rounded-xl border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-100 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors no-print">
             <svg id="menu-icon-open" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"></path>
             </svg>
@@ -318,7 +364,7 @@
     </div>
 
     <!-- Mobile Dropdown Menu -->
-    <div id="mobile-menu" class="hidden md:hidden bg-white/95 dark:bg-[#061021]/95 backdrop-blur-md border-b border-slate-200 dark:border-slate-700/70 px-4 pt-2 pb-4 space-y-1">
+    <div id="mobile-menu" class="hidden md:hidden bg-white dark:bg-[#061021] border-b border-slate-200 dark:border-slate-700/70 px-4 pt-2 pb-4 space-y-1">
       <a href="#skills" class="mobile-link whitespace-nowrap block px-3 py-2.5 rounded-lg text-sm font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-white/10">Skills</a>
       <a href="#experience" class="mobile-link whitespace-nowrap block px-3 py-2.5 rounded-lg text-sm font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-white/10">Experience</a>
       <a href="#monitoring" class="mobile-link whitespace-nowrap block px-3 py-2.5 rounded-lg text-sm font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-white/10">Monitoring</a>
@@ -329,52 +375,55 @@
   </header>
 
   <main id="top">
-    <!-- Hero Section -->
-    <section id="hero" class="relative border-b border-slate-200/70 dark:border-white/10">
-      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-24 lg:py-28">
-        <!-- Soft frosted reading frame for HRD readability while showing racks around -->
-        <div class="max-w-3xl bg-white/82 dark:bg-[#061226]/72 backdrop-blur-md border border-slate-200/80 dark:border-white/12 rounded-3xl p-6 sm:p-10 shadow-xl">
+    <!-- Hero Section ONLY with 3D Data Center Corridor Background -->
+    <section id="hero" class="relative overflow-hidden bg-[#020611]">
+      <!-- 3D Perspective Data Center Aisle with Lit Switch LEDs -->
+      <canvas id="datacenter-canvas" aria-hidden="true"></canvas>
+      <div id="datacenter-overlay" aria-hidden="true"></div>
+
+      <div class="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-24 lg:py-28">
+        <div class="max-w-3xl">
           <!-- Status Badge -->
-          <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-emerald-50 dark:bg-sky-500/15 border border-emerald-200 dark:border-sky-400/40 text-emerald-700 dark:text-sky-200 text-xs sm:text-sm font-semibold mb-6">
+          <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-slate-900/75 backdrop-blur-md border border-sky-400/35 text-sky-100 text-xs sm:text-sm font-semibold mb-6">
             <span class="relative flex h-2.5 w-2.5">
               <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
-              <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-emerald-500 dark:bg-emerald-400"></span>
+              <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-emerald-400"></span>
             </span>
             Open to Work
           </div>
 
           <!-- Name -->
-          <h1 class="font-display text-4xl sm:text-5xl lg:text-6xl font-extrabold text-[#0b1f3a] dark:text-white tracking-tight leading-[1.08] mb-4">
-            Abdul Aziz <span class="text-transparent bg-clip-text bg-gradient-to-r from-[#2563eb] to-[#0284c7] dark:from-[#38bdf8] dark:to-[#60a5fa]">Mutaqien</span>
+          <h1 class="font-display text-4xl sm:text-5xl lg:text-6xl font-extrabold text-white tracking-tight leading-[1.08] mb-4 drop-shadow-md">
+            Abdul Aziz <span class="text-transparent bg-clip-text bg-gradient-to-r from-[#38bdf8] to-[#60a5fa]">Mutaqien</span>
           </h1>
 
           <!-- 5. Typewriter Role Subtitle -->
-          <div class="text-lg sm:text-2xl font-semibold text-slate-800 dark:text-slate-100 mb-6 min-h-[2rem] flex items-center">
+          <div class="text-lg sm:text-2xl font-semibold text-slate-100 mb-6 min-h-[2rem] flex items-center drop-shadow-sm">
             <span id="typewriter-text">IT Support Specialist &amp; IT Infrastructure</span><span class="typewriter-cursor" aria-hidden="true"></span>
           </div>
 
           <!-- Short Summary -->
-          <p class="text-base sm:text-lg text-slate-700 dark:text-slate-200 leading-relaxed mb-8 max-w-2xl">
+          <p class="text-base sm:text-lg text-slate-200 leading-relaxed mb-8 max-w-2xl drop-shadow-sm">
             IT Support &amp; Infrastructure Engineer with 5+ years of experience across banking and mining/industrial sectors. Focused on high-availability networks, proactive infrastructure monitoring, firewall security, and executive-level technical support.
           </p>
 
           <!-- Primary CTA Buttons -->
           <div class="flex flex-wrap items-center gap-3 mb-8 no-print">
-            <a href="#experience" class="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-gradient-to-r from-[#0b1f3a] to-[#2563eb] dark:from-[#2563eb] dark:to-[#0ea5e9] text-white text-sm font-semibold hover:shadow-lg hover:shadow-sky-500/20 hover:-translate-y-0.5 transition-all">
+            <a href="#experience" class="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-gradient-to-r from-[#2563eb] to-[#0ea5e9] text-white text-sm font-semibold hover:shadow-lg hover:shadow-sky-500/25 hover:-translate-y-0.5 transition-all">
               <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M21 13.255A23.931 23.931 0 0112 15c-3.183 0-6.22-.62-9-1.745M16 6V4a2 2 0 00-2-2h-4a2 2 0 00-2 2v2m4 6h.01M5 20h14a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path>
               </svg>
               View Experience
             </a>
 
-            <a href="#contact" class="inline-flex items-center gap-2 px-5 py-3.5 rounded-xl bg-white dark:bg-[#0a1a33]/90 text-[#0b1f3a] dark:text-white text-sm font-semibold border border-slate-300 dark:border-white/25 hover:bg-slate-50 dark:hover:bg-white/15 transition-colors">
+            <a href="#contact" class="inline-flex items-center gap-2 px-5 py-3.5 rounded-xl bg-[#071326]/80 backdrop-blur-md text-white text-sm font-semibold border border-white/25 hover:bg-white/20 hover:border-sky-300/60 transition-colors">
               <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path>
               </svg>
               Contact Me
             </a>
 
-            <a href="CV_Abdul%20Aziz%20Mutaqien.pdf" download="CV_Abdul Aziz Mutaqien.pdf" class="inline-flex items-center gap-2 px-5 py-3.5 rounded-xl bg-blue-50 dark:bg-sky-500/20 text-[#1d4ed8] dark:text-sky-100 text-sm font-semibold border border-blue-200 dark:border-sky-400/45 hover:bg-blue-100 dark:hover:bg-sky-500/30 transition-colors">
+            <a href="CV_Abdul%20Aziz%20Mutaqien.pdf" download="CV_Abdul Aziz Mutaqien.pdf" class="inline-flex items-center gap-2 px-5 py-3.5 rounded-xl bg-[#071326]/80 backdrop-blur-md text-sky-100 text-sm font-semibold border border-sky-400/40 hover:bg-sky-500/25 transition-colors">
               <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path>
               </svg>
@@ -383,75 +432,84 @@
           </div>
 
           <!-- Quick Contact Links Strip -->
-          <div class="flex flex-wrap items-center gap-x-5 gap-y-2 text-xs sm:text-sm text-slate-700 dark:text-slate-200">
+          <div class="flex flex-wrap items-center gap-x-5 gap-y-2 text-xs sm:text-sm text-slate-200">
             <span class="inline-flex items-center gap-1.5">
-              <svg class="w-4 h-4 text-[#2563eb] dark:text-[#38bdf8]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <svg class="w-4 h-4 text-[#38bdf8]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path>
                 <path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path>
               </svg>
               Depok, Indonesia
             </span>
-            <button onclick="copyText('0897-9540-688', 'Phone number copied to clipboard!')" type="button" title="Click to copy phone number" class="inline-flex items-center gap-1.5 hover:text-[#2563eb] dark:hover:text-[#38bdf8] transition-colors">
-              <svg class="w-4 h-4 text-[#2563eb] dark:text-[#38bdf8]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <button onclick="copyText('0897-9540-688', 'Phone number copied to clipboard!')" type="button" title="Click to copy phone number" class="inline-flex items-center gap-1.5 hover:text-[#38bdf8] transition-colors">
+              <svg class="w-4 h-4 text-[#38bdf8]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"></path>
               </svg>
               0897-9540-688
             </button>
-            <button onclick="copyText('aam.mutaqien@gmail.com', 'Email address copied to clipboard!')" type="button" title="Click to copy email address" class="inline-flex items-center gap-1.5 hover:text-[#2563eb] dark:hover:text-[#38bdf8] transition-colors">
-              <svg class="w-4 h-4 text-[#2563eb] dark:text-[#38bdf8]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <button onclick="copyText('aam.mutaqien@gmail.com', 'Email address copied to clipboard!')" type="button" title="Click to copy email address" class="inline-flex items-center gap-1.5 hover:text-[#38bdf8] transition-colors">
+              <svg class="w-4 h-4 text-[#38bdf8]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path>
               </svg>
               aam.mutaqien@gmail.com
             </button>
-            <a href="https://www.linkedin.com/in/abdul-aziz-mutaqien" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 hover:text-[#2563eb] dark:hover:text-[#38bdf8] transition-colors">
-              <svg class="w-4 h-4 text-[#2563eb] dark:text-[#38bdf8]" fill="currentColor" viewBox="0 0 24 24">
+            <a href="https://www.linkedin.com/in/abdul-aziz-mutaqien" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 hover:text-[#38bdf8] transition-colors">
+              <svg class="w-4 h-4 text-[#38bdf8]" fill="currentColor" viewBox="0 0 24 24">
                 <path d="M19 3a2 2 0 012 2v14a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h14m-.5 15.5v-5.3a3.26 3.26 0 00-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 011.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 001.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 00-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"></path>
               </svg>
               LinkedIn
             </a>
           </div>
         </div>
+      </div>
+    </section>
 
-        <!-- 6. Animated KPI Strip -->
-        <div id="stats-section" class="mt-10 grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5">
-          <div class="reveal stagger-1 bg-white/88 dark:bg-[#07152a]/82 backdrop-blur-md border border-slate-200/80 dark:border-white/12 rounded-2xl p-5 shadow-md">
-            <div class="font-display text-3xl sm:text-4xl font-extrabold text-[#0b1f3a] dark:text-white tracking-tight">
-              <span class="counter" data-target="5" data-suffix="+">0</span>
-            </div>
-            <div class="text-sm font-semibold text-slate-800 dark:text-slate-100 mt-1">Years Experience</div>
-            <div class="text-xs text-slate-600 dark:text-slate-300 mt-0.5">Banking &amp; Industrial</div>
-          </div>
+    <div class="section-divider" aria-hidden="true"></div>
 
-          <div class="reveal stagger-2 bg-white/88 dark:bg-[#07152a]/82 backdrop-blur-md border border-slate-200/80 dark:border-white/12 rounded-2xl p-5 shadow-md">
-            <div class="font-display text-3xl sm:text-4xl font-extrabold text-[#0b1f3a] dark:text-white tracking-tight">
-              <span class="counter" data-target="2" data-suffix="">0</span>
-            </div>
-            <div class="text-sm font-semibold text-slate-800 dark:text-slate-100 mt-1">Major Sectors</div>
-            <div class="text-xs text-slate-600 dark:text-slate-300 mt-0.5">Enterprise &amp; Financial</div>
+    <!-- 6. Animated KPI Strip (Dot Matrix Background) -->
+    <section id="stats-section" class="relative overflow-hidden bg-slate-50 dark:bg-[#091529] bg-tech-dots py-10">
+      <div class="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5">
+        <div class="reveal stagger-1 bg-white/90 dark:bg-[#0b1f3a]/75 backdrop-blur-sm border border-slate-200 dark:border-slate-700/70 rounded-2xl p-5 shadow-sm">
+          <div class="font-display text-3xl sm:text-4xl font-extrabold text-[#0b1f3a] dark:text-white tracking-tight">
+            <span class="counter" data-target="5" data-suffix="+">0</span>
           </div>
+          <div class="text-sm font-semibold text-slate-800 dark:text-slate-100 mt-1">Years Experience</div>
+          <div class="text-xs text-slate-600 dark:text-slate-400 mt-0.5">Banking &amp; Industrial</div>
+        </div>
 
-          <div class="reveal stagger-3 bg-white/88 dark:bg-[#07152a]/82 backdrop-blur-md border border-slate-200/80 dark:border-white/12 rounded-2xl p-5 shadow-md">
-            <div class="font-display text-3xl sm:text-4xl font-extrabold text-[#0b1f3a] dark:text-white tracking-tight">
-              <span class="counter" data-target="6" data-suffix="">0</span>
-            </div>
-            <div class="text-sm font-semibold text-slate-800 dark:text-slate-100 mt-1">Certifications</div>
-            <div class="text-xs text-slate-600 dark:text-slate-300 mt-0.5">Cisco &amp; Palo Alto Networks</div>
+        <div class="reveal stagger-2 bg-white/90 dark:bg-[#0b1f3a]/75 backdrop-blur-sm border border-slate-200 dark:border-slate-700/70 rounded-2xl p-5 shadow-sm">
+          <div class="font-display text-3xl sm:text-4xl font-extrabold text-[#0b1f3a] dark:text-white tracking-tight">
+            <span class="counter" data-target="2" data-suffix="">0</span>
           </div>
+          <div class="text-sm font-semibold text-slate-800 dark:text-slate-100 mt-1">Major Sectors</div>
+          <div class="text-xs text-slate-600 dark:text-slate-400 mt-0.5">Enterprise &amp; Financial</div>
+        </div>
 
-          <div class="reveal stagger-4 bg-white/88 dark:bg-[#07152a]/82 backdrop-blur-md border border-blue-200 dark:border-sky-400/30 rounded-2xl p-5 shadow-md">
-            <div class="font-display text-3xl sm:text-4xl font-extrabold text-[#2563eb] dark:text-[#38bdf8] tracking-tight">
-              <span class="counter" data-target="8" data-suffix="">0</span>
-            </div>
-            <div class="text-sm font-semibold text-slate-800 dark:text-slate-100 mt-1">Infrastructure Systems</div>
-            <div class="text-xs text-slate-600 dark:text-slate-300 mt-0.5">Monitoring, NAS, NVR, PABX</div>
+        <div class="reveal stagger-3 bg-white/90 dark:bg-[#0b1f3a]/75 backdrop-blur-sm border border-slate-200 dark:border-slate-700/70 rounded-2xl p-5 shadow-sm">
+          <div class="font-display text-3xl sm:text-4xl font-extrabold text-[#0b1f3a] dark:text-white tracking-tight">
+            <span class="counter" data-target="6" data-suffix="">0</span>
           </div>
+          <div class="text-sm font-semibold text-slate-800 dark:text-slate-100 mt-1">Certifications</div>
+          <div class="text-xs text-slate-600 dark:text-slate-400 mt-0.5">Cisco &amp; Palo Alto Networks</div>
+        </div>
+
+        <div class="reveal stagger-4 bg-white/90 dark:bg-[#0b1f3a]/75 backdrop-blur-sm border border-blue-200 dark:border-sky-500/35 rounded-2xl p-5 shadow-sm">
+          <div class="font-display text-3xl sm:text-4xl font-extrabold text-[#2563eb] dark:text-[#38bdf8] tracking-tight">
+            <span class="counter" data-target="8" data-suffix="">0</span>
+          </div>
+          <div class="text-sm font-semibold text-slate-800 dark:text-slate-100 mt-1">Infrastructure Systems</div>
+          <div class="text-xs text-slate-600 dark:text-slate-400 mt-0.5">Monitoring, NAS, NVR, PABX</div>
         </div>
       </div>
     </section>
 
-    <!-- Core Skills Section -->
-    <section id="skills" class="py-16 sm:py-24 border-b border-slate-200/70 dark:border-white/10 scroll-mt-16">
-      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="section-divider" aria-hidden="true"></div>
+
+    <!-- Core Skills Section (Subtle Grid + Ambient Glow Orb) -->
+    <section id="skills" class="relative overflow-hidden py-16 sm:py-24 bg-white dark:bg-[#060d1a] bg-tech-grid scroll-mt-16">
+      <div class="ambient-orb ambient-orb-blue w-96 h-96 -top-24 -left-24" aria-hidden="true"></div>
+      <div class="ambient-orb ambient-orb-cyan w-80 h-80 -bottom-20 right-0" aria-hidden="true"></div>
+
+      <div class="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="reveal mb-10">
           <p class="text-xs font-bold uppercase tracking-widest text-[#2563eb] dark:text-[#38bdf8] mb-2">Technical Capabilities</p>
           <h2 class="font-display text-2xl sm:text-3xl font-bold text-[#0b1f3a] dark:text-white tracking-tight">Core Skills</h2>
@@ -459,7 +517,7 @@
 
         <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
           <!-- Skill 1 -->
-          <div class="reveal stagger-1 spotlight-card bg-white/90 dark:bg-[#07152a]/86 backdrop-blur-md border border-slate-200/90 dark:border-white/12 rounded-2xl p-6 shadow-md">
+          <div class="reveal stagger-1 spotlight-card bg-slate-50/90 dark:bg-[#091529]/85 backdrop-blur-sm border border-slate-200 dark:border-slate-800 rounded-2xl p-6 shadow-sm">
             <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-[#0b1f3a] to-[#2563eb] dark:from-[#0ea5e9] dark:to-[#2563eb] text-white flex items-center justify-center mb-4">
               <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14M5 12a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v4a2 2 0 01-2 2M5 12a2 2 0 00-2 2v4a2 2 0 002 2h14a2 2 0 002-2v-4a2 2 0 00-2-2m-2-4h.01M17 16h.01"></path>
@@ -467,15 +525,15 @@
             </div>
             <h3 class="text-base font-bold text-[#0b1f3a] dark:text-white mb-3">Network Administration</h3>
             <div class="flex flex-wrap gap-2">
-              <span class="px-3 py-1 rounded-full bg-slate-100 dark:bg-slate-900/80 border border-slate-200 dark:border-sky-400/20 text-xs font-medium text-slate-700 dark:text-slate-200">H3C Network</span>
-              <span class="px-3 py-1 rounded-full bg-slate-100 dark:bg-slate-900/80 border border-slate-200 dark:border-sky-400/20 text-xs font-medium text-slate-700 dark:text-slate-200">MikroTik</span>
-              <span class="px-3 py-1 rounded-full bg-slate-100 dark:bg-slate-900/80 border border-slate-200 dark:border-sky-400/20 text-xs font-medium text-slate-700 dark:text-slate-200">Ubiquiti</span>
-              <span class="px-3 py-1 rounded-full bg-slate-100 dark:bg-slate-900/80 border border-slate-200 dark:border-sky-400/20 text-xs font-medium text-slate-700 dark:text-slate-200">Synology NAS</span>
+              <span class="px-3 py-1 rounded-full bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-xs font-medium text-slate-700 dark:text-slate-200">H3C Network</span>
+              <span class="px-3 py-1 rounded-full bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-xs font-medium text-slate-700 dark:text-slate-200">MikroTik</span>
+              <span class="px-3 py-1 rounded-full bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-xs font-medium text-slate-700 dark:text-slate-200">Ubiquiti</span>
+              <span class="px-3 py-1 rounded-full bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-xs font-medium text-slate-700 dark:text-slate-200">Synology NAS</span>
             </div>
           </div>
 
           <!-- Skill 2 -->
-          <div class="reveal stagger-2 spotlight-card bg-white/90 dark:bg-[#07152a]/86 backdrop-blur-md border border-slate-200/90 dark:border-white/12 rounded-2xl p-6 shadow-md">
+          <div class="reveal stagger-2 spotlight-card bg-slate-50/90 dark:bg-[#091529]/85 backdrop-blur-sm border border-slate-200 dark:border-slate-800 rounded-2xl p-6 shadow-sm">
             <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-[#0b1f3a] to-[#2563eb] dark:from-[#0ea5e9] dark:to-[#2563eb] text-white flex items-center justify-center mb-4">
               <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"></path>
@@ -483,13 +541,13 @@
             </div>
             <h3 class="text-base font-bold text-[#0b1f3a] dark:text-white mb-3">Firewall &amp; Security</h3>
             <div class="flex flex-wrap gap-2">
-              <span class="px-3 py-1 rounded-full bg-slate-100 dark:bg-slate-900/80 border border-slate-200 dark:border-sky-400/20 text-xs font-medium text-slate-700 dark:text-slate-200">Sangfor IAG</span>
-              <span class="px-3 py-1 rounded-full bg-slate-100 dark:bg-slate-900/80 border border-slate-200 dark:border-sky-400/20 text-xs font-medium text-slate-700 dark:text-slate-200">H3C F-1000</span>
+              <span class="px-3 py-1 rounded-full bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-xs font-medium text-slate-700 dark:text-slate-200">Sangfor IAG</span>
+              <span class="px-3 py-1 rounded-full bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-xs font-medium text-slate-700 dark:text-slate-200">H3C F-1000</span>
             </div>
           </div>
 
           <!-- Skill 3 -->
-          <div class="reveal stagger-3 spotlight-card bg-white/90 dark:bg-[#07152a]/86 backdrop-blur-md border border-slate-200/90 dark:border-white/12 rounded-2xl p-6 shadow-md">
+          <div class="reveal stagger-3 spotlight-card bg-slate-50/90 dark:bg-[#091529]/85 backdrop-blur-sm border border-slate-200 dark:border-slate-800 rounded-2xl p-6 shadow-sm">
             <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-[#0b1f3a] to-[#2563eb] dark:from-[#0ea5e9] dark:to-[#2563eb] text-white flex items-center justify-center mb-4">
               <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"></path>
@@ -497,16 +555,16 @@
             </div>
             <h3 class="text-base font-bold text-[#0b1f3a] dark:text-white mb-3">Monitoring &amp; Surveillance</h3>
             <div class="flex flex-wrap gap-2">
-              <span class="px-3 py-1 rounded-full bg-slate-100 dark:bg-slate-900/80 border border-slate-200 dark:border-sky-400/20 text-xs font-medium text-slate-700 dark:text-slate-200">Zabbix</span>
-              <span class="px-3 py-1 rounded-full bg-slate-100 dark:bg-slate-900/80 border border-slate-200 dark:border-sky-400/20 text-xs font-medium text-slate-700 dark:text-slate-200">LibreNMS</span>
-              <span class="px-3 py-1 rounded-full bg-slate-100 dark:bg-slate-900/80 border border-slate-200 dark:border-sky-400/20 text-xs font-medium text-slate-700 dark:text-slate-200">PRTG</span>
-              <span class="px-3 py-1 rounded-full bg-slate-100 dark:bg-slate-900/80 border border-slate-200 dark:border-sky-400/20 text-xs font-medium text-slate-700 dark:text-slate-200">Grafana</span>
-              <span class="px-3 py-1 rounded-full bg-slate-100 dark:bg-slate-900/80 border border-slate-200 dark:border-sky-400/20 text-xs font-medium text-slate-700 dark:text-slate-200">CCTV</span>
+              <span class="px-3 py-1 rounded-full bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-xs font-medium text-slate-700 dark:text-slate-200">Zabbix</span>
+              <span class="px-3 py-1 rounded-full bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-xs font-medium text-slate-700 dark:text-slate-200">LibreNMS</span>
+              <span class="px-3 py-1 rounded-full bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-xs font-medium text-slate-700 dark:text-slate-200">PRTG</span>
+              <span class="px-3 py-1 rounded-full bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-xs font-medium text-slate-700 dark:text-slate-200">Grafana</span>
+              <span class="px-3 py-1 rounded-full bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-xs font-medium text-slate-700 dark:text-slate-200">CCTV</span>
             </div>
           </div>
 
           <!-- Skill 4 -->
-          <div class="reveal stagger-4 spotlight-card bg-white/90 dark:bg-[#07152a]/86 backdrop-blur-md border border-slate-200/90 dark:border-white/12 rounded-2xl p-6 shadow-md">
+          <div class="reveal stagger-4 spotlight-card bg-slate-50/90 dark:bg-[#091529]/85 backdrop-blur-sm border border-slate-200 dark:border-slate-800 rounded-2xl p-6 shadow-sm">
             <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-[#0b1f3a] to-[#2563eb] dark:from-[#0ea5e9] dark:to-[#2563eb] text-white flex items-center justify-center mb-4">
               <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z"></path>
@@ -514,34 +572,36 @@
             </div>
             <h3 class="text-base font-bold text-[#0b1f3a] dark:text-white mb-3">Collaboration &amp; ITSM</h3>
             <div class="flex flex-wrap gap-2">
-              <span class="px-3 py-1 rounded-full bg-slate-100 dark:bg-slate-900/80 border border-slate-200 dark:border-sky-400/20 text-xs font-medium text-slate-700 dark:text-slate-200">Microsoft 365</span>
-              <span class="px-3 py-1 rounded-full bg-slate-100 dark:bg-slate-900/80 border border-slate-200 dark:border-sky-400/20 text-xs font-medium text-slate-700 dark:text-slate-200">JIRA</span>
-              <span class="px-3 py-1 rounded-full bg-slate-100 dark:bg-slate-900/80 border border-slate-200 dark:border-sky-400/20 text-xs font-medium text-slate-700 dark:text-slate-200">BMC Remedy</span>
+              <span class="px-3 py-1 rounded-full bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-xs font-medium text-slate-700 dark:text-slate-200">Microsoft 365</span>
+              <span class="px-3 py-1 rounded-full bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-xs font-medium text-slate-700 dark:text-slate-200">JIRA</span>
+              <span class="px-3 py-1 rounded-full bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-xs font-medium text-slate-700 dark:text-slate-200">BMC Remedy</span>
             </div>
           </div>
 
           <!-- Skill 5 -->
-          <div class="reveal stagger-5 spotlight-card bg-white/90 dark:bg-[#07152a]/86 backdrop-blur-md border border-slate-200/90 dark:border-white/12 rounded-2xl p-6 shadow-md">
+          <div class="reveal stagger-5 spotlight-card bg-slate-50/90 dark:bg-[#091529]/85 backdrop-blur-sm border border-slate-200 dark:border-slate-800 rounded-2xl p-6 shadow-sm">
             <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-[#0b1f3a] to-[#2563eb] dark:from-[#0ea5e9] dark:to-[#2563eb] text-white flex items-center justify-center mb-4">
               <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M4 7v10c0 2.21 3.582 4 8 4s8-1.79 8-4V7M4 7c0 2.21 3.582 4 8 4s8-1.79 8-4M4 7c0-2.21 3.582-4 8-4s8 1.79 8 4m0 5c0 2.21-3.582 4-8 4s-8-1.79-8-4"></path>
+                <path stroke-linecap="round" stroke-linejoin="round" d="M4 7v10c0 2.21 3.582 4 8 4s8-1.79 8-4V7M4 7c0 2.21 3.582 4 8 4s8-1.79 8-4M4 7c0 2.21 3.582 4 8 4s8 1.79 8 4m0 5c0 2.21-3.582 4-8 4s-8-1.79-8-4"></path>
               </svg>
             </div>
             <h3 class="text-base font-bold text-[#0b1f3a] dark:text-white mb-3">Database &amp; Tools</h3>
             <div class="flex flex-wrap gap-2">
-              <span class="px-3 py-1 rounded-full bg-slate-100 dark:bg-slate-900/80 border border-slate-200 dark:border-sky-400/20 text-xs font-medium text-slate-700 dark:text-slate-200">MySQL</span>
-              <span class="px-3 py-1 rounded-full bg-slate-100 dark:bg-slate-900/80 border border-slate-200 dark:border-sky-400/20 text-xs font-medium text-slate-700 dark:text-slate-200">SoapUI</span>
-              <span class="px-3 py-1 rounded-full bg-slate-100 dark:bg-slate-900/80 border border-slate-200 dark:border-sky-400/20 text-xs font-medium text-slate-700 dark:text-slate-200">Postman API</span>
-              <span class="px-3 py-1 rounded-full bg-slate-100 dark:bg-slate-900/80 border border-slate-200 dark:border-sky-400/20 text-xs font-medium text-slate-700 dark:text-slate-200">AS400</span>
+              <span class="px-3 py-1 rounded-full bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-xs font-medium text-slate-700 dark:text-slate-200">MySQL</span>
+              <span class="px-3 py-1 rounded-full bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-xs font-medium text-slate-700 dark:text-slate-200">SoapUI</span>
+              <span class="px-3 py-1 rounded-full bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-xs font-medium text-slate-700 dark:text-slate-200">Postman API</span>
+              <span class="px-3 py-1 rounded-full bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-xs font-medium text-slate-700 dark:text-slate-200">AS400</span>
             </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- 9. Interactive Work Experience Timeline -->
-    <section id="experience" class="py-16 sm:py-24 scroll-mt-16">
-      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="section-divider" aria-hidden="true"></div>
+
+    <!-- 9. Interactive Work Experience Timeline (Dot Matrix Background) -->
+    <section id="experience" class="relative overflow-hidden py-16 sm:py-24 bg-slate-50 dark:bg-[#091529] bg-tech-dots scroll-mt-16">
+      <div class="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="reveal mb-12">
           <p class="text-xs font-bold uppercase tracking-widest text-[#2563eb] dark:text-[#38bdf8] mb-2">Career History</p>
           <h2 class="font-display text-2xl sm:text-3xl font-bold text-[#0b1f3a] dark:text-white tracking-tight">Work Experience</h2>
@@ -552,13 +612,13 @@
             <div id="timeline-progress" class="timeline-line-progress"></div>
           </div>
 
-          <!-- Role 1 (Current Role with Pulsing Indicator) -->
+          <!-- Role 1 -->
           <article class="reveal relative pl-8 sm:pl-12">
             <span class="absolute -left-[7px] top-6 flex h-4 w-4">
               <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
-              <span class="relative inline-flex rounded-full h-4 w-4 bg-emerald-500 border-4 border-white dark:border-[#061021]"></span>
+              <span class="relative inline-flex rounded-full h-4 w-4 bg-emerald-500 border-4 border-slate-50 dark:border-[#091529]"></span>
             </span>
-            <div class="spotlight-card bg-white/92 dark:bg-[#07152a]/88 backdrop-blur-md border border-slate-200/90 dark:border-white/12 rounded-2xl p-6 sm:p-8 shadow-md">
+            <div class="spotlight-card bg-white/95 dark:bg-[#060d1a]/90 backdrop-blur-sm border border-slate-200 dark:border-slate-800 rounded-2xl p-6 sm:p-8 shadow-sm">
               <div class="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-3 mb-4">
                 <div>
                   <div class="flex flex-wrap items-center gap-2 mb-1">
@@ -568,7 +628,7 @@
                       CURRENT
                     </span>
                   </div>
-                  <p class="text-sm font-medium text-slate-600 dark:text-slate-300">Jakarta</p>
+                  <p class="text-sm font-medium text-slate-600 dark:text-slate-400">Jakarta</p>
                 </div>
                 <span class="inline-flex items-center self-start px-3 py-1 rounded-full bg-[#0b1f3a] dark:bg-[#2563eb] text-white text-xs font-semibold shrink-0">
                   Oct 2023 &ndash; Present
@@ -585,14 +645,14 @@
 
           <!-- Role 2 -->
           <article class="reveal relative pl-8 sm:pl-12">
-            <span class="absolute -left-[7px] top-6 w-4 h-4 rounded-full bg-[#2563eb] dark:bg-[#38bdf8] border-4 border-white dark:border-[#061021]"></span>
-            <div class="spotlight-card bg-white/92 dark:bg-[#07152a]/88 backdrop-blur-md border border-slate-200/90 dark:border-white/12 rounded-2xl p-6 sm:p-8 shadow-md">
+            <span class="absolute -left-[7px] top-6 w-4 h-4 rounded-full bg-[#2563eb] dark:bg-[#38bdf8] border-4 border-slate-50 dark:border-[#091529]"></span>
+            <div class="spotlight-card bg-white/95 dark:bg-[#060d1a]/90 backdrop-blur-sm border border-slate-200 dark:border-slate-800 rounded-2xl p-6 sm:p-8 shadow-sm">
               <div class="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-2 mb-4">
                 <div>
                   <h3 class="text-lg font-bold text-[#0b1f3a] dark:text-white">Software Quality Assurance &mdash; PT. Bank Mandiri (Persero) Tbk.</h3>
-                  <p class="text-sm font-medium text-slate-600 dark:text-slate-300">Jakarta</p>
+                  <p class="text-sm font-medium text-slate-600 dark:text-slate-400">Jakarta</p>
                 </div>
-                <span class="inline-flex items-center self-start px-3 py-1 rounded-full bg-slate-100 dark:bg-slate-800/90 border border-slate-200 dark:border-white/15 text-slate-700 dark:text-slate-200 text-xs font-semibold shrink-0">
+                <span class="inline-flex items-center self-start px-3 py-1 rounded-full bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 text-xs font-semibold shrink-0">
                   Jun 2022 &ndash; Oct 2023
                 </span>
               </div>
@@ -605,14 +665,14 @@
 
           <!-- Role 3 -->
           <article class="reveal relative pl-8 sm:pl-12">
-            <span class="absolute -left-[7px] top-6 w-4 h-4 rounded-full bg-[#2563eb] dark:bg-[#38bdf8] border-4 border-white dark:border-[#061021]"></span>
-            <div class="spotlight-card bg-white/92 dark:bg-[#07152a]/88 backdrop-blur-md border border-slate-200/90 dark:border-white/12 rounded-2xl p-6 sm:p-8 shadow-md">
+            <span class="absolute -left-[7px] top-6 w-4 h-4 rounded-full bg-[#2563eb] dark:bg-[#38bdf8] border-4 border-slate-50 dark:border-[#091529]"></span>
+            <div class="spotlight-card bg-white/95 dark:bg-[#060d1a]/90 backdrop-blur-sm border border-slate-200 dark:border-slate-800 rounded-2xl p-6 sm:p-8 shadow-sm">
               <div class="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-2 mb-4">
                 <div>
                   <h3 class="text-lg font-bold text-[#0b1f3a] dark:text-white">Data Center Operations &mdash; PT. Bank Maybank Indonesia Tbk.</h3>
-                  <p class="text-sm font-medium text-slate-600 dark:text-slate-300">Jakarta</p>
+                  <p class="text-sm font-medium text-slate-600 dark:text-slate-400">Jakarta</p>
                 </div>
-                <span class="inline-flex items-center self-start px-3 py-1 rounded-full bg-slate-100 dark:bg-slate-800/90 border border-slate-200 dark:border-white/15 text-slate-700 dark:text-slate-200 text-xs font-semibold shrink-0">
+                <span class="inline-flex items-center self-start px-3 py-1 rounded-full bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 text-xs font-semibold shrink-0">
                   Nov 2021 &ndash; Jun 2022
                 </span>
               </div>
@@ -625,14 +685,14 @@
 
           <!-- Role 4 -->
           <article class="reveal relative pl-8 sm:pl-12">
-            <span class="absolute -left-[7px] top-6 w-4 h-4 rounded-full bg-[#2563eb] dark:bg-[#38bdf8] border-4 border-white dark:border-[#061021]"></span>
-            <div class="spotlight-card bg-white/92 dark:bg-[#07152a]/88 backdrop-blur-md border border-slate-200/90 dark:border-white/12 rounded-2xl p-6 sm:p-8 shadow-md">
+            <span class="absolute -left-[7px] top-6 w-4 h-4 rounded-full bg-[#2563eb] dark:bg-[#38bdf8] border-4 border-slate-50 dark:border-[#091529]"></span>
+            <div class="spotlight-card bg-white/95 dark:bg-[#060d1a]/90 backdrop-blur-sm border border-slate-200 dark:border-slate-800 rounded-2xl p-6 sm:p-8 shadow-sm">
               <div class="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-2 mb-4">
                 <div>
                   <h3 class="text-lg font-bold text-[#0b1f3a] dark:text-white">IT Support Specialist &mdash; PT. Infomedia Nusantara (Project: PT. Bank Maybank Indonesia Tbk)</h3>
-                  <p class="text-sm font-medium text-slate-600 dark:text-slate-300">Jakarta</p>
+                  <p class="text-sm font-medium text-slate-600 dark:text-slate-400">Jakarta</p>
                 </div>
-                <span class="inline-flex items-center self-start px-3 py-1 rounded-full bg-slate-100 dark:bg-slate-800/90 border border-slate-200 dark:border-white/15 text-slate-700 dark:text-slate-200 text-xs font-semibold shrink-0">
+                <span class="inline-flex items-center self-start px-3 py-1 rounded-full bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 text-xs font-semibold shrink-0">
                   Feb 2019 &ndash; Nov 2021
                 </span>
               </div>
@@ -646,21 +706,25 @@
       </div>
     </section>
 
-    <!-- Monitoring Tools Showcase Section -->
-    <section id="monitoring" class="py-16 sm:py-24 border-t border-slate-200/70 dark:border-white/10 scroll-mt-16">
-      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-        <!-- Balanced Section Header -->
+    <div class="section-divider" aria-hidden="true"></div>
+
+    <!-- Monitoring Tools Showcase Section (Subtle Grid + Dual Ambient Orbs) -->
+    <section id="monitoring" class="relative overflow-hidden py-16 sm:py-24 bg-white dark:bg-[#060d1a] bg-tech-grid scroll-mt-16">
+      <div class="ambient-orb ambient-orb-cyan w-96 h-96 top-16 -right-28" aria-hidden="true"></div>
+      <div class="ambient-orb ambient-orb-blue w-96 h-96 bottom-10 -left-28" aria-hidden="true"></div>
+
+      <div class="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="reveal flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4 mb-10">
           <div>
             <span class="inline-flex items-center px-3 py-1 rounded-full bg-blue-50 dark:bg-sky-500/15 border border-blue-200 dark:border-sky-400/35 text-[11px] font-bold uppercase tracking-widest text-[#2563eb] dark:text-[#38bdf8] mb-3">
               Infrastructure Showcase
             </span>
             <h2 class="font-display text-2xl sm:text-3xl font-bold text-[#0b1f3a] dark:text-white tracking-tight">Monitoring Tools</h2>
-            <p class="text-sm sm:text-base text-slate-700 dark:text-slate-200 mt-1.5 max-w-2xl">
+            <p class="text-sm sm:text-base text-slate-600 dark:text-slate-300 mt-1.5 max-w-2xl">
               Real-world enterprise dashboards for observability, firewall security, wireless management, storage, surveillance, and IP telephony.
             </p>
           </div>
-          <span class="hidden sm:inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/90 dark:bg-[#07152a]/86 border border-slate-200 dark:border-white/15 text-xs font-semibold text-slate-700 dark:text-slate-200 shadow-sm shrink-0">
+          <span class="hidden sm:inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-slate-100 dark:bg-[#091529] border border-slate-200 dark:border-slate-700 text-xs font-semibold text-slate-700 dark:text-slate-200 shadow-sm shrink-0">
             <span class="w-1.5 h-1.5 rounded-full bg-[#2563eb] dark:bg-[#38bdf8]"></span>
             8 Dashboards
           </span>
@@ -668,15 +732,15 @@
 
         <div class="grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-7">
           <!-- Card 1: Monitoring Grafana -->
-          <div class="reveal stagger-1 spotlight-card flex flex-col h-full bg-white/92 dark:bg-[#07152a]/88 backdrop-blur-md border border-slate-200/90 dark:border-white/12 hover:border-[#2563eb]/60 dark:hover:border-[#38bdf8]/60 rounded-2xl p-5 sm:p-6 shadow-md cursor-pointer group" onclick="openLightbox('Grafana.jpg', 'Monitoring Grafana')" role="button" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' ')openLightbox('Grafana.jpg','Monitoring Grafana')">
+          <div class="reveal stagger-1 spotlight-card flex flex-col h-full bg-slate-50/90 dark:bg-[#091529]/85 backdrop-blur-sm border border-slate-200 dark:border-slate-800 hover:border-[#2563eb]/60 dark:hover:border-[#38bdf8]/60 rounded-2xl p-5 sm:p-6 shadow-sm cursor-pointer group" onclick="openLightbox('Grafana.jpg', 'Monitoring Grafana')" role="button" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' ')openLightbox('Grafana.jpg','Monitoring Grafana')">
             <div class="flex items-center justify-between gap-3 mb-3.5">
               <div class="flex items-center gap-2.5 min-w-0">
                 <span class="inline-flex items-center justify-center w-7 h-7 rounded-lg bg-blue-50 dark:bg-sky-500/20 border border-blue-200 dark:border-sky-400/35 text-[11px] font-bold text-[#2563eb] dark:text-[#38bdf8] shrink-0">01</span>
                 <h3 class="text-base font-bold text-[#0b1f3a] dark:text-white group-hover:text-[#2563eb] dark:group-hover:text-[#38bdf8] transition-colors truncate">Monitoring Grafana</h3>
               </div>
-              <span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-slate-100 dark:bg-slate-900/80 border border-slate-200 dark:border-white/15 text-[11px] font-medium text-slate-600 dark:text-slate-300 shrink-0">Observability</span>
+              <span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-[11px] font-medium text-slate-600 dark:text-slate-300 shrink-0">Observability</span>
             </div>
-            <div class="relative rounded-xl overflow-hidden border border-slate-200 dark:border-white/15 aspect-[16/10] bg-slate-950/90">
+            <div class="relative rounded-xl overflow-hidden border border-slate-200 dark:border-slate-700 aspect-[16/10] bg-slate-950">
               <img src="Grafana.jpg" alt="Monitoring Grafana Dashboard" class="w-full h-full object-cover object-top transition-transform duration-500 group-hover:scale-[1.03]" onerror="this.onerror=null;this.classList.add('hidden');this.nextElementSibling.classList.remove('hidden');" />
               <div class="hidden w-full h-full flex flex-col items-center justify-center text-center px-6 pb-8 bg-[radial-gradient(#334155_1px,transparent_1px)] [background-size:16px_16px]">
                 <span class="text-xs font-semibold text-slate-200">Grafana.jpg</span>
@@ -687,27 +751,27 @@
               </span>
             </div>
             <div class="flex flex-col flex-1 pt-4">
-              <p class="text-xs sm:text-sm text-slate-700 dark:text-slate-200 leading-relaxed mb-4">
+              <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed mb-4">
                 Real-time uptime, latency, packet loss, and dual-ISP throughput monitoring across NAS, switches, and firewalls.
               </p>
               <div class="mt-auto flex flex-wrap gap-1.5">
-                <span class="px-2.5 py-0.5 rounded-md bg-slate-100 dark:bg-slate-900/80 border border-slate-200 dark:border-white/10 text-[11px] font-medium text-slate-700 dark:text-slate-300">Grafana</span>
-                <span class="px-2.5 py-0.5 rounded-md bg-slate-100 dark:bg-slate-900/80 border border-slate-200 dark:border-white/10 text-[11px] font-medium text-slate-700 dark:text-slate-300">ICMP &amp; SNMP</span>
-                <span class="px-2.5 py-0.5 rounded-md bg-slate-100 dark:bg-slate-900/80 border border-slate-200 dark:border-white/10 text-[11px] font-medium text-slate-700 dark:text-slate-300">Dual-ISP</span>
+                <span class="px-2.5 py-0.5 rounded-md bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-[11px] font-medium text-slate-700 dark:text-slate-300">Grafana</span>
+                <span class="px-2.5 py-0.5 rounded-md bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-[11px] font-medium text-slate-700 dark:text-slate-300">ICMP &amp; SNMP</span>
+                <span class="px-2.5 py-0.5 rounded-md bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-[11px] font-medium text-slate-700 dark:text-slate-300">Dual-ISP</span>
               </div>
             </div>
           </div>
 
           <!-- Card 2: H3C F-1000 Firewall -->
-          <div class="reveal stagger-2 spotlight-card flex flex-col h-full bg-white/92 dark:bg-[#07152a]/88 backdrop-blur-md border border-slate-200/90 dark:border-white/12 hover:border-[#2563eb]/60 dark:hover:border-[#38bdf8]/60 rounded-2xl p-5 sm:p-6 shadow-md cursor-pointer group" onclick="openLightbox('H3C F-1000.png', 'H3C F-1000 Firewall')" role="button" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' ')openLightbox('H3C F-1000.png','H3C F-1000 Firewall')">
+          <div class="reveal stagger-2 spotlight-card flex flex-col h-full bg-slate-50/90 dark:bg-[#091529]/85 backdrop-blur-sm border border-slate-200 dark:border-slate-800 hover:border-[#2563eb]/60 dark:hover:border-[#38bdf8]/60 rounded-2xl p-5 sm:p-6 shadow-sm cursor-pointer group" onclick="openLightbox('H3C F-1000.png', 'H3C F-1000 Firewall')" role="button" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' ')openLightbox('H3C F-1000.png','H3C F-1000 Firewall')">
             <div class="flex items-center justify-between gap-3 mb-3.5">
               <div class="flex items-center gap-2.5 min-w-0">
                 <span class="inline-flex items-center justify-center w-7 h-7 rounded-lg bg-blue-50 dark:bg-sky-500/20 border border-blue-200 dark:border-sky-400/35 text-[11px] font-bold text-[#2563eb] dark:text-[#38bdf8] shrink-0">02</span>
                 <h3 class="text-base font-bold text-[#0b1f3a] dark:text-white group-hover:text-[#2563eb] dark:group-hover:text-[#38bdf8] transition-colors truncate">H3C F-1000 Firewall</h3>
               </div>
-              <span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-slate-100 dark:bg-slate-900/80 border border-slate-200 dark:border-white/15 text-[11px] font-medium text-slate-600 dark:text-slate-300 shrink-0">Firewall</span>
+              <span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-[11px] font-medium text-slate-600 dark:text-slate-300 shrink-0">Firewall</span>
             </div>
-            <div class="relative rounded-xl overflow-hidden border border-slate-200 dark:border-white/15 aspect-[16/10] bg-slate-950/90">
+            <div class="relative rounded-xl overflow-hidden border border-slate-200 dark:border-slate-700 aspect-[16/10] bg-slate-950">
               <img src="H3C F-1000.png" alt="H3C F-1000 Firewall ACL Rules" class="w-full h-full object-cover object-top transition-transform duration-500 group-hover:scale-[1.03]" onerror="this.onerror=null;this.classList.add('hidden');this.nextElementSibling.classList.remove('hidden');" />
               <div class="hidden w-full h-full flex flex-col items-center justify-center text-center px-6 pb-8 bg-[radial-gradient(#334155_1px,transparent_1px)] [background-size:16px_16px]">
                 <span class="text-xs font-semibold text-slate-200">H3C F-1000.png</span>
@@ -718,27 +782,27 @@
               </span>
             </div>
             <div class="flex flex-col flex-1 pt-4">
-              <p class="text-xs sm:text-sm text-slate-700 dark:text-slate-200 leading-relaxed mb-4">
+              <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed mb-4">
                 IPv4 ACL policy administration and traffic control rules on H3C SecPath F1000 for dual-ISP connectivity.
               </p>
               <div class="mt-auto flex flex-wrap gap-1.5">
-                <span class="px-2.5 py-0.5 rounded-md bg-slate-100 dark:bg-slate-900/80 border border-slate-200 dark:border-white/10 text-[11px] font-medium text-slate-700 dark:text-slate-300">H3C F1000</span>
-                <span class="px-2.5 py-0.5 rounded-md bg-slate-100 dark:bg-slate-900/80 border border-slate-200 dark:border-white/10 text-[11px] font-medium text-slate-700 dark:text-slate-300">IPv4 ACL</span>
-                <span class="px-2.5 py-0.5 rounded-md bg-slate-100 dark:bg-slate-900/80 border border-slate-200 dark:border-white/10 text-[11px] font-medium text-slate-700 dark:text-slate-300">Traffic Control</span>
+                <span class="px-2.5 py-0.5 rounded-md bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-[11px] font-medium text-slate-700 dark:text-slate-300">H3C F1000</span>
+                <span class="px-2.5 py-0.5 rounded-md bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-[11px] font-medium text-slate-700 dark:text-slate-300">IPv4 ACL</span>
+                <span class="px-2.5 py-0.5 rounded-md bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-[11px] font-medium text-slate-700 dark:text-slate-300">Traffic Control</span>
               </div>
             </div>
           </div>
 
           <!-- Card 3: Sangfor Firewall -->
-          <div class="reveal stagger-3 spotlight-card flex flex-col h-full bg-white/92 dark:bg-[#07152a]/88 backdrop-blur-md border border-slate-200/90 dark:border-white/12 hover:border-[#2563eb]/60 dark:hover:border-[#38bdf8]/60 rounded-2xl p-5 sm:p-6 shadow-md cursor-pointer group" onclick="openLightbox('Sangfor Firewall.png', 'Sangfor Firewall')" role="button" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' ')openLightbox('Sangfor Firewall.png','Sangfor Firewall')">
+          <div class="reveal stagger-3 spotlight-card flex flex-col h-full bg-slate-50/90 dark:bg-[#091529]/85 backdrop-blur-sm border border-slate-200 dark:border-slate-800 hover:border-[#2563eb]/60 dark:hover:border-[#38bdf8]/60 rounded-2xl p-5 sm:p-6 shadow-sm cursor-pointer group" onclick="openLightbox('Sangfor Firewall.png', 'Sangfor Firewall')" role="button" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' ')openLightbox('Sangfor Firewall.png','Sangfor Firewall')">
             <div class="flex items-center justify-between gap-3 mb-3.5">
               <div class="flex items-center gap-2.5 min-w-0">
                 <span class="inline-flex items-center justify-center w-7 h-7 rounded-lg bg-blue-50 dark:bg-sky-500/20 border border-blue-200 dark:border-sky-400/35 text-[11px] font-bold text-[#2563eb] dark:text-[#38bdf8] shrink-0">03</span>
                 <h3 class="text-base font-bold text-[#0b1f3a] dark:text-white group-hover:text-[#2563eb] dark:group-hover:text-[#38bdf8] transition-colors truncate">Sangfor Firewall</h3>
               </div>
-              <span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-slate-100 dark:bg-slate-900/80 border border-slate-200 dark:border-white/15 text-[11px] font-medium text-slate-600 dark:text-slate-300 shrink-0">Access Control</span>
+              <span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-[11px] font-medium text-slate-600 dark:text-slate-300 shrink-0">Access Control</span>
             </div>
-            <div class="relative rounded-xl overflow-hidden border border-slate-200 dark:border-white/15 aspect-[16/10] bg-slate-950/90">
+            <div class="relative rounded-xl overflow-hidden border border-slate-200 dark:border-slate-700 aspect-[16/10] bg-slate-950">
               <img src="Sangfor Firewall.png" alt="Sangfor IAG Access Control" class="w-full h-full object-cover object-top transition-transform duration-500 group-hover:scale-[1.03]" onerror="this.onerror=null;this.classList.add('hidden');this.nextElementSibling.classList.remove('hidden');" />
               <div class="hidden w-full h-full flex flex-col items-center justify-center text-center px-6 pb-8 bg-[radial-gradient(#334155_1px,transparent_1px)] [background-size:16px_16px]">
                 <span class="text-xs font-semibold text-slate-200">Sangfor Firewall.png</span>
@@ -749,27 +813,27 @@
               </span>
             </div>
             <div class="flex flex-col flex-1 pt-4">
-              <p class="text-xs sm:text-sm text-slate-700 dark:text-slate-200 leading-relaxed mb-4">
+              <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed mb-4">
                 Application-level access control and web filtering rules on Sangfor IAG13 for office-hour security compliance.
               </p>
               <div class="mt-auto flex flex-wrap gap-1.5">
-                <span class="px-2.5 py-0.5 rounded-md bg-slate-100 dark:bg-slate-900/80 border border-slate-200 dark:border-white/10 text-[11px] font-medium text-slate-700 dark:text-slate-300">Sangfor IAG</span>
-                <span class="px-2.5 py-0.5 rounded-md bg-slate-100 dark:bg-slate-900/80 border border-slate-200 dark:border-white/10 text-[11px] font-medium text-slate-700 dark:text-slate-300">App Control</span>
-                <span class="px-2.5 py-0.5 rounded-md bg-slate-100 dark:bg-slate-900/80 border border-slate-200 dark:border-white/10 text-[11px] font-medium text-slate-700 dark:text-slate-300">URL Filtering</span>
+                <span class="px-2.5 py-0.5 rounded-md bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-[11px] font-medium text-slate-700 dark:text-slate-300">Sangfor IAG</span>
+                <span class="px-2.5 py-0.5 rounded-md bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-[11px] font-medium text-slate-700 dark:text-slate-300">App Control</span>
+                <span class="px-2.5 py-0.5 rounded-md bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-[11px] font-medium text-slate-700 dark:text-slate-300">URL Filtering</span>
               </div>
             </div>
           </div>
 
           <!-- Card 4: H3C Wireless Client -->
-          <div class="reveal stagger-4 spotlight-card flex flex-col h-full bg-white/92 dark:bg-[#07152a]/88 backdrop-blur-md border border-slate-200/90 dark:border-white/12 hover:border-[#2563eb]/60 dark:hover:border-[#38bdf8]/60 rounded-2xl p-5 sm:p-6 shadow-md cursor-pointer group" onclick="openLightbox('Wireless Client H3C.png', 'H3C Wireless Client')" role="button" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' ')openLightbox('Wireless Client H3C.png','H3C Wireless Client')">
+          <div class="reveal stagger-4 spotlight-card flex flex-col h-full bg-slate-50/90 dark:bg-[#091529]/85 backdrop-blur-sm border border-slate-200 dark:border-slate-800 hover:border-[#2563eb]/60 dark:hover:border-[#38bdf8]/60 rounded-2xl p-5 sm:p-6 shadow-sm cursor-pointer group" onclick="openLightbox('Wireless Client H3C.png', 'H3C Wireless Client')" role="button" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' ')openLightbox('Wireless Client H3C.png','H3C Wireless Client')">
             <div class="flex items-center justify-between gap-3 mb-3.5">
               <div class="flex items-center gap-2.5 min-w-0">
                 <span class="inline-flex items-center justify-center w-7 h-7 rounded-lg bg-blue-50 dark:bg-sky-500/20 border border-blue-200 dark:border-sky-400/35 text-[11px] font-bold text-[#2563eb] dark:text-[#38bdf8] shrink-0">04</span>
                 <h3 class="text-base font-bold text-[#0b1f3a] dark:text-white group-hover:text-[#2563eb] dark:group-hover:text-[#38bdf8] transition-colors truncate">H3C Wireless Client</h3>
               </div>
-              <span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-slate-100 dark:bg-slate-900/80 border border-slate-200 dark:border-white/15 text-[11px] font-medium text-slate-600 dark:text-slate-300 shrink-0">Wireless</span>
+              <span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-[11px] font-medium text-slate-600 dark:text-slate-300 shrink-0">Wireless</span>
             </div>
-            <div class="relative rounded-xl overflow-hidden border border-slate-200 dark:border-white/15 aspect-[16/10] bg-slate-950/90">
+            <div class="relative rounded-xl overflow-hidden border border-slate-200 dark:border-slate-700 aspect-[16/10] bg-slate-950">
               <img src="Wireless Client H3C.png" alt="H3C WX3820X Wireless Configuration" class="w-full h-full object-cover object-top transition-transform duration-500 group-hover:scale-[1.03]" onerror="this.onerror=null;this.classList.add('hidden');this.nextElementSibling.classList.remove('hidden');" />
               <div class="hidden w-full h-full flex flex-col items-center justify-center text-center px-6 pb-8 bg-[radial-gradient(#334155_1px,transparent_1px)] [background-size:16px_16px]">
                 <span class="text-xs font-semibold text-slate-200">Wireless Client H3C.png</span>
@@ -780,27 +844,27 @@
               </span>
             </div>
             <div class="flex flex-col flex-1 pt-4">
-              <p class="text-xs sm:text-sm text-slate-700 dark:text-slate-200 leading-relaxed mb-4">
+              <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed mb-4">
                 Centralized SSID, VLAN-based forwarding, and authentication management on H3C WX3820X wireless controller.
               </p>
               <div class="mt-auto flex flex-wrap gap-1.5">
-                <span class="px-2.5 py-0.5 rounded-md bg-slate-100 dark:bg-slate-900/80 border border-slate-200 dark:border-white/10 text-[11px] font-medium text-slate-700 dark:text-slate-300">H3C WX3820X</span>
-                <span class="px-2.5 py-0.5 rounded-md bg-slate-100 dark:bg-slate-900/80 border border-slate-200 dark:border-white/10 text-[11px] font-medium text-slate-700 dark:text-slate-300">SSID &amp; VLAN</span>
-                <span class="px-2.5 py-0.5 rounded-md bg-slate-100 dark:bg-slate-900/80 border border-slate-200 dark:border-white/10 text-[11px] font-medium text-slate-700 dark:text-slate-300">Static PSK</span>
+                <span class="px-2.5 py-0.5 rounded-md bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-[11px] font-medium text-slate-700 dark:text-slate-300">H3C WX3820X</span>
+                <span class="px-2.5 py-0.5 rounded-md bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-[11px] font-medium text-slate-700 dark:text-slate-300">SSID &amp; VLAN</span>
+                <span class="px-2.5 py-0.5 rounded-md bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-[11px] font-medium text-slate-700 dark:text-slate-300">Static PSK</span>
               </div>
             </div>
           </div>
 
           <!-- Card 5: UniFi Network -->
-          <div class="reveal stagger-5 spotlight-card flex flex-col h-full bg-white/92 dark:bg-[#07152a]/88 backdrop-blur-md border border-slate-200/90 dark:border-white/12 hover:border-[#2563eb]/60 dark:hover:border-[#38bdf8]/60 rounded-2xl p-5 sm:p-6 shadow-md cursor-pointer group" onclick="openLightbox('UniFi Network.png', 'UniFi Network')" role="button" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' ')openLightbox('UniFi Network.png','UniFi Network')">
+          <div class="reveal stagger-5 spotlight-card flex flex-col h-full bg-slate-50/90 dark:bg-[#091529]/85 backdrop-blur-sm border border-slate-200 dark:border-slate-800 hover:border-[#2563eb]/60 dark:hover:border-[#38bdf8]/60 rounded-2xl p-5 sm:p-6 shadow-sm cursor-pointer group" onclick="openLightbox('UniFi Network.png', 'UniFi Network')" role="button" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' ')openLightbox('UniFi Network.png','UniFi Network')">
             <div class="flex items-center justify-between gap-3 mb-3.5">
               <div class="flex items-center gap-2.5 min-w-0">
                 <span class="inline-flex items-center justify-center w-7 h-7 rounded-lg bg-blue-50 dark:bg-sky-500/20 border border-blue-200 dark:border-sky-400/35 text-[11px] font-bold text-[#2563eb] dark:text-[#38bdf8] shrink-0">05</span>
                 <h3 class="text-base font-bold text-[#0b1f3a] dark:text-white group-hover:text-[#2563eb] dark:group-hover:text-[#38bdf8] transition-colors truncate">UniFi Network</h3>
               </div>
-              <span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-slate-100 dark:bg-slate-900/80 border border-slate-200 dark:border-white/15 text-[11px] font-medium text-slate-600 dark:text-slate-300 shrink-0">Network Clients</span>
+              <span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-[11px] font-medium text-slate-600 dark:text-slate-300 shrink-0">Network Clients</span>
             </div>
-            <div class="relative rounded-xl overflow-hidden border border-slate-200 dark:border-white/15 aspect-[16/10] bg-slate-950/90">
+            <div class="relative rounded-xl overflow-hidden border border-slate-200 dark:border-slate-700 aspect-[16/10] bg-slate-950">
               <img src="UniFi Network.png" alt="UniFi Network Client Monitoring" class="w-full h-full object-cover object-top transition-transform duration-500 group-hover:scale-[1.03]" onerror="this.onerror=null;this.classList.add('hidden');this.nextElementSibling.classList.remove('hidden');" />
               <div class="hidden w-full h-full flex flex-col items-center justify-center text-center px-6 pb-8 bg-[radial-gradient(#334155_1px,transparent_1px)] [background-size:16px_16px]">
                 <span class="text-xs font-semibold text-slate-200">UniFi Network.png</span>
@@ -811,27 +875,27 @@
               </span>
             </div>
             <div class="flex flex-col flex-1 pt-4">
-              <p class="text-xs sm:text-sm text-slate-700 dark:text-slate-200 leading-relaxed mb-4">
+              <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed mb-4">
                 Connected client visibility, switch port mapping, link speeds, and real-time bandwidth usage across wired and Wi-Fi devices.
               </p>
               <div class="mt-auto flex flex-wrap gap-1.5">
-                <span class="px-2.5 py-0.5 rounded-md bg-slate-100 dark:bg-slate-900/80 border border-slate-200 dark:border-white/10 text-[11px] font-medium text-slate-700 dark:text-slate-300">Ubiquiti UniFi</span>
-                <span class="px-2.5 py-0.5 rounded-md bg-slate-100 dark:bg-slate-900/80 border border-slate-200 dark:border-white/10 text-[11px] font-medium text-slate-700 dark:text-slate-300">US-48-500W</span>
-                <span class="px-2.5 py-0.5 rounded-md bg-slate-100 dark:bg-slate-900/80 border border-slate-200 dark:border-white/10 text-[11px] font-medium text-slate-700 dark:text-slate-300">Client Monitoring</span>
+                <span class="px-2.5 py-0.5 rounded-md bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-[11px] font-medium text-slate-700 dark:text-slate-300">Ubiquiti UniFi</span>
+                <span class="px-2.5 py-0.5 rounded-md bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-[11px] font-medium text-slate-700 dark:text-slate-300">US-48-500W</span>
+                <span class="px-2.5 py-0.5 rounded-md bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-[11px] font-medium text-slate-700 dark:text-slate-300">Client Monitoring</span>
               </div>
             </div>
           </div>
 
           <!-- Card 6: NAS Synology -->
-          <div class="reveal stagger-6 spotlight-card flex flex-col h-full bg-white/92 dark:bg-[#07152a]/88 backdrop-blur-md border border-slate-200/90 dark:border-white/12 hover:border-[#2563eb]/60 dark:hover:border-[#38bdf8]/60 rounded-2xl p-5 sm:p-6 shadow-md cursor-pointer group" onclick="openLightbox('NAS.png', 'NAS Synology')" role="button" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' ')openLightbox('NAS.png','NAS Synology')">
+          <div class="reveal stagger-6 spotlight-card flex flex-col h-full bg-slate-50/90 dark:bg-[#091529]/85 backdrop-blur-sm border border-slate-200 dark:border-slate-800 hover:border-[#2563eb]/60 dark:hover:border-[#38bdf8]/60 rounded-2xl p-5 sm:p-6 shadow-sm cursor-pointer group" onclick="openLightbox('NAS.png', 'NAS Synology')" role="button" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' ')openLightbox('NAS.png','NAS Synology')">
             <div class="flex items-center justify-between gap-3 mb-3.5">
               <div class="flex items-center gap-2.5 min-w-0">
                 <span class="inline-flex items-center justify-center w-7 h-7 rounded-lg bg-blue-50 dark:bg-sky-500/20 border border-blue-200 dark:border-sky-400/35 text-[11px] font-bold text-[#2563eb] dark:text-[#38bdf8] shrink-0">06</span>
                 <h3 class="text-base font-bold text-[#0b1f3a] dark:text-white group-hover:text-[#2563eb] dark:group-hover:text-[#38bdf8] transition-colors truncate">NAS Synology</h3>
               </div>
-              <span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-slate-100 dark:bg-slate-900/80 border border-slate-200 dark:border-white/15 text-[11px] font-medium text-slate-600 dark:text-slate-300 shrink-0">Storage</span>
+              <span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-[11px] font-medium text-slate-600 dark:text-slate-300 shrink-0">Storage</span>
             </div>
-            <div class="relative rounded-xl overflow-hidden border border-slate-200 dark:border-white/15 aspect-[16/10] bg-slate-950/90">
+            <div class="relative rounded-xl overflow-hidden border border-slate-200 dark:border-slate-700 aspect-[16/10] bg-slate-950">
               <img src="NAS.png" alt="NAS Synology Storage Manager" class="w-full h-full object-cover object-top transition-transform duration-500 group-hover:scale-[1.03]" onerror="this.onerror=null;this.classList.add('hidden');this.nextElementSibling.classList.remove('hidden');" />
               <div class="hidden w-full h-full flex flex-col items-center justify-center text-center px-6 pb-8 bg-[radial-gradient(#334155_1px,transparent_1px)] [background-size:16px_16px]">
                 <span class="text-xs font-semibold text-slate-200">NAS.png</span>
@@ -842,27 +906,27 @@
               </span>
             </div>
             <div class="flex flex-col flex-1 pt-4">
-              <p class="text-xs sm:text-sm text-slate-700 dark:text-slate-200 leading-relaxed mb-4">
+              <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed mb-4">
                 Centralized Synology DSM Storage Manager overseeing dual storage pools, DX517 expansion unit, and scheduled data scrubbing.
               </p>
               <div class="mt-auto flex flex-wrap gap-1.5">
-                <span class="px-2.5 py-0.5 rounded-md bg-slate-100 dark:bg-slate-900/80 border border-slate-200 dark:border-white/10 text-[11px] font-medium text-slate-700 dark:text-slate-300">Synology DSM</span>
-                <span class="px-2.5 py-0.5 rounded-md bg-slate-100 dark:bg-slate-900/80 border border-slate-200 dark:border-white/10 text-[11px] font-medium text-slate-700 dark:text-slate-300">DX517 Expansion</span>
-                <span class="px-2.5 py-0.5 rounded-md bg-slate-100 dark:bg-slate-900/80 border border-slate-200 dark:border-white/10 text-[11px] font-medium text-slate-700 dark:text-slate-300">Data Scrubbing</span>
+                <span class="px-2.5 py-0.5 rounded-md bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-[11px] font-medium text-slate-700 dark:text-slate-300">Synology DSM</span>
+                <span class="px-2.5 py-0.5 rounded-md bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-[11px] font-medium text-slate-700 dark:text-slate-300">DX517 Expansion</span>
+                <span class="px-2.5 py-0.5 rounded-md bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-[11px] font-medium text-slate-700 dark:text-slate-300">Data Scrubbing</span>
               </div>
             </div>
           </div>
 
           <!-- Card 7: NVR CCTV -->
-          <div class="reveal stagger-1 spotlight-card flex flex-col h-full bg-white/92 dark:bg-[#07152a]/88 backdrop-blur-md border border-slate-200/90 dark:border-white/12 hover:border-[#2563eb]/60 dark:hover:border-[#38bdf8]/60 rounded-2xl p-5 sm:p-6 shadow-md cursor-pointer group" onclick="openLightbox('NVR.png', 'NVR CCTV')" role="button" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' ')openLightbox('NVR.png','NVR CCTV')">
+          <div class="reveal stagger-1 spotlight-card flex flex-col h-full bg-slate-50/90 dark:bg-[#091529]/85 backdrop-blur-sm border border-slate-200 dark:border-slate-800 hover:border-[#2563eb]/60 dark:hover:border-[#38bdf8]/60 rounded-2xl p-5 sm:p-6 shadow-sm cursor-pointer group" onclick="openLightbox('NVR.png', 'NVR CCTV')" role="button" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' ')openLightbox('NVR.png','NVR CCTV')">
             <div class="flex items-center justify-between gap-3 mb-3.5">
               <div class="flex items-center gap-2.5 min-w-0">
                 <span class="inline-flex items-center justify-center w-7 h-7 rounded-lg bg-blue-50 dark:bg-sky-500/20 border border-blue-200 dark:border-sky-400/35 text-[11px] font-bold text-[#2563eb] dark:text-[#38bdf8] shrink-0">07</span>
                 <h3 class="text-base font-bold text-[#0b1f3a] dark:text-white group-hover:text-[#2563eb] dark:group-hover:text-[#38bdf8] transition-colors truncate">NVR CCTV</h3>
               </div>
-              <span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-slate-100 dark:bg-slate-900/80 border border-slate-200 dark:border-white/15 text-[11px] font-medium text-slate-600 dark:text-slate-300 shrink-0">Surveillance</span>
+              <span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-[11px] font-medium text-slate-600 dark:text-slate-300 shrink-0">Surveillance</span>
             </div>
-            <div class="relative rounded-xl overflow-hidden border border-slate-200 dark:border-white/15 aspect-[16/10] bg-slate-950/90">
+            <div class="relative rounded-xl overflow-hidden border border-slate-200 dark:border-slate-700 aspect-[16/10] bg-slate-950">
               <img src="NVR.png" alt="Hikvision NVR CCTV Management" class="w-full h-full object-cover object-top transition-transform duration-500 group-hover:scale-[1.03]" onerror="this.onerror=null;this.classList.add('hidden');this.nextElementSibling.classList.remove('hidden');" />
               <div class="hidden w-full h-full flex flex-col items-center justify-center text-center px-6 pb-8 bg-[radial-gradient(#334155_1px,transparent_1px)] [background-size:16px_16px]">
                 <span class="text-xs font-semibold text-slate-200">NVR.png</span>
@@ -873,27 +937,27 @@
               </span>
             </div>
             <div class="flex flex-col flex-1 pt-4">
-              <p class="text-xs sm:text-sm text-slate-700 dark:text-slate-200 leading-relaxed mb-4">
+              <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed mb-4">
                 Hikvision NVR management console monitoring 53 IP cameras, channel status, security posture, and continuous recording uptime.
               </p>
               <div class="mt-auto flex flex-wrap gap-1.5">
-                <span class="px-2.5 py-0.5 rounded-md bg-slate-100 dark:bg-slate-900/80 border border-slate-200 dark:border-white/10 text-[11px] font-medium text-slate-700 dark:text-slate-300">Hikvision NVR</span>
-                <span class="px-2.5 py-0.5 rounded-md bg-slate-100 dark:bg-slate-900/80 border border-slate-200 dark:border-white/10 text-[11px] font-medium text-slate-700 dark:text-slate-300">53 IP Cameras</span>
-                <span class="px-2.5 py-0.5 rounded-md bg-slate-100 dark:bg-slate-900/80 border border-slate-200 dark:border-white/10 text-[11px] font-medium text-slate-700 dark:text-slate-300">CCTV Security</span>
+                <span class="px-2.5 py-0.5 rounded-md bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-[11px] font-medium text-slate-700 dark:text-slate-300">Hikvision NVR</span>
+                <span class="px-2.5 py-0.5 rounded-md bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-[11px] font-medium text-slate-700 dark:text-slate-300">53 IP Cameras</span>
+                <span class="px-2.5 py-0.5 rounded-md bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-[11px] font-medium text-slate-700 dark:text-slate-300">CCTV Security</span>
               </div>
             </div>
           </div>
 
           <!-- Card 8: PABX -->
-          <div class="reveal stagger-2 spotlight-card flex flex-col h-full bg-white/92 dark:bg-[#07152a]/88 backdrop-blur-md border border-slate-200/90 dark:border-white/12 hover:border-[#2563eb]/60 dark:hover:border-[#38bdf8]/60 rounded-2xl p-5 sm:p-6 shadow-md cursor-pointer group" onclick="openLightbox('PABX.png', 'PABX')" role="button" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' ')openLightbox('PABX.png','PABX')">
+          <div class="reveal stagger-2 spotlight-card flex flex-col h-full bg-slate-50/90 dark:bg-[#091529]/85 backdrop-blur-sm border border-slate-200 dark:border-slate-800 hover:border-[#2563eb]/60 dark:hover:border-[#38bdf8]/60 rounded-2xl p-5 sm:p-6 shadow-sm cursor-pointer group" onclick="openLightbox('PABX.png', 'PABX')" role="button" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' ')openLightbox('PABX.png','PABX')">
             <div class="flex items-center justify-between gap-3 mb-3.5">
               <div class="flex items-center gap-2.5 min-w-0">
                 <span class="inline-flex items-center justify-center w-7 h-7 rounded-lg bg-blue-50 dark:bg-sky-500/20 border border-blue-200 dark:border-sky-400/35 text-[11px] font-bold text-[#2563eb] dark:text-[#38bdf8] shrink-0">08</span>
                 <h3 class="text-base font-bold text-[#0b1f3a] dark:text-white group-hover:text-[#2563eb] dark:group-hover:text-[#38bdf8] transition-colors truncate">PABX</h3>
               </div>
-              <span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-slate-100 dark:bg-slate-900/80 border border-slate-200 dark:border-white/15 text-[11px] font-medium text-slate-600 dark:text-slate-300 shrink-0">VoIP &amp; Telephony</span>
+              <span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-[11px] font-medium text-slate-600 dark:text-slate-300 shrink-0">VoIP &amp; Telephony</span>
             </div>
-            <div class="relative rounded-xl overflow-hidden border border-slate-200 dark:border-white/15 aspect-[16/10] bg-slate-950/90">
+            <div class="relative rounded-xl overflow-hidden border border-slate-200 dark:border-slate-700 aspect-[16/10] bg-slate-950">
               <img src="PABX.png" alt="PABX IP Telephony Status Dashboard" class="w-full h-full object-cover object-top transition-transform duration-500 group-hover:scale-[1.03]" onerror="this.onerror=null;this.classList.add('hidden');this.nextElementSibling.classList.remove('hidden');" />
               <div class="hidden w-full h-full flex flex-col items-center justify-center text-center px-6 pb-8 bg-[radial-gradient(#334155_1px,transparent_1px)] [background-size:16px_16px]">
                 <span class="text-xs font-semibold text-slate-200">PABX.png</span>
@@ -904,13 +968,13 @@
               </span>
             </div>
             <div class="flex flex-col flex-1 pt-4">
-              <p class="text-xs sm:text-sm text-slate-700 dark:text-slate-200 leading-relaxed mb-4">
+              <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed mb-4">
                 Enterprise IP PBX system administration tracking wired network status, 41 online IP extensions, SIP trunks, and call storage health.
               </p>
               <div class="mt-auto flex flex-wrap gap-1.5">
-                <span class="px-2.5 py-0.5 rounded-md bg-slate-100 dark:bg-slate-900/80 border border-slate-200 dark:border-white/10 text-[11px] font-medium text-slate-700 dark:text-slate-300">IP PBX</span>
-                <span class="px-2.5 py-0.5 rounded-md bg-slate-100 dark:bg-slate-900/80 border border-slate-200 dark:border-white/10 text-[11px] font-medium text-slate-700 dark:text-slate-300">41 Online Ext.</span>
-                <span class="px-2.5 py-0.5 rounded-md bg-slate-100 dark:bg-slate-900/80 border border-slate-200 dark:border-white/10 text-[11px] font-medium text-slate-700 dark:text-slate-300">SIP Trunk</span>
+                <span class="px-2.5 py-0.5 rounded-md bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-[11px] font-medium text-slate-700 dark:text-slate-300">IP PBX</span>
+                <span class="px-2.5 py-0.5 rounded-md bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-[11px] font-medium text-slate-700 dark:text-slate-300">41 Online Ext.</span>
+                <span class="px-2.5 py-0.5 rounded-md bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-[11px] font-medium text-slate-700 dark:text-slate-300">SIP Trunk</span>
               </div>
             </div>
           </div>
@@ -918,87 +982,91 @@
       </div>
     </section>
 
-    <!-- Certifications Section -->
-    <section id="certifications" class="py-16 sm:py-24 border-y border-slate-200/70 dark:border-white/10 scroll-mt-16">
-      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="section-divider" aria-hidden="true"></div>
+
+    <!-- Certifications Section (Dot Matrix Background) -->
+    <section id="certifications" class="relative overflow-hidden py-16 sm:py-24 bg-slate-50 dark:bg-[#091529] bg-tech-dots scroll-mt-16">
+      <div class="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="reveal mb-10">
           <p class="text-xs font-bold uppercase tracking-widest text-[#2563eb] dark:text-[#38bdf8] mb-2">Credentials</p>
           <h2 class="font-display text-2xl sm:text-3xl font-bold text-[#0b1f3a] dark:text-white tracking-tight">Certifications</h2>
         </div>
 
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
-          <div class="reveal stagger-1 spotlight-card bg-white/92 dark:bg-[#07152a]/88 backdrop-blur-md border border-slate-200/90 dark:border-white/12 rounded-2xl p-6 flex flex-col justify-between shadow-md">
+          <div class="reveal stagger-1 spotlight-card bg-white/95 dark:bg-[#060d1a]/90 backdrop-blur-sm border border-slate-200 dark:border-slate-800 rounded-2xl p-6 flex flex-col justify-between shadow-sm">
             <div>
               <span class="inline-flex items-center px-2.5 py-1 rounded-md bg-blue-50 dark:bg-sky-500/20 border border-blue-200 dark:border-sky-400/35 text-xs font-semibold text-[#2563eb] dark:text-[#38bdf8] mb-3">
                 Cisco
               </span>
               <h3 class="text-base font-bold text-[#0b1f3a] dark:text-white leading-snug">Security and Connectivity Support</h3>
             </div>
-            <p class="text-xs font-medium text-slate-600 dark:text-slate-300 mt-4">Feb 2026</p>
+            <p class="text-xs font-medium text-slate-600 dark:text-slate-400 mt-4">Feb 2026</p>
           </div>
 
-          <div class="reveal stagger-2 spotlight-card bg-white/92 dark:bg-[#07152a]/88 backdrop-blur-md border border-slate-200/90 dark:border-white/12 rounded-2xl p-6 flex flex-col justify-between shadow-md">
+          <div class="reveal stagger-2 spotlight-card bg-white/95 dark:bg-[#060d1a]/90 backdrop-blur-sm border border-slate-200 dark:border-slate-800 rounded-2xl p-6 flex flex-col justify-between shadow-sm">
             <div>
               <span class="inline-flex items-center px-2.5 py-1 rounded-md bg-blue-50 dark:bg-sky-500/20 border border-blue-200 dark:border-sky-400/35 text-xs font-semibold text-[#2563eb] dark:text-[#38bdf8] mb-3">
                 Palo Alto Networks
               </span>
               <h3 class="text-base font-bold text-[#0b1f3a] dark:text-white leading-snug">Device-ID to Block Threats</h3>
             </div>
-            <p class="text-xs font-medium text-slate-600 dark:text-slate-300 mt-4">Aug 2025</p>
+            <p class="text-xs font-medium text-slate-600 dark:text-slate-400 mt-4">Aug 2025</p>
           </div>
 
-          <div class="reveal stagger-3 spotlight-card bg-white/92 dark:bg-[#07152a]/88 backdrop-blur-md border border-slate-200/90 dark:border-white/12 rounded-2xl p-6 flex flex-col justify-between shadow-md">
+          <div class="reveal stagger-3 spotlight-card bg-white/95 dark:bg-[#060d1a]/90 backdrop-blur-sm border border-slate-200 dark:border-slate-800 rounded-2xl p-6 flex flex-col justify-between shadow-sm">
             <div>
               <span class="inline-flex items-center px-2.5 py-1 rounded-md bg-blue-50 dark:bg-sky-500/20 border border-blue-200 dark:border-sky-400/35 text-xs font-semibold text-[#2563eb] dark:text-[#38bdf8] mb-3">
                 Palo Alto Networks
               </span>
               <h3 class="text-base font-bold text-[#0b1f3a] dark:text-white leading-snug">Cloud NGFW for AWS</h3>
             </div>
-            <p class="text-xs font-medium text-slate-600 dark:text-slate-300 mt-4">Feb 2025</p>
+            <p class="text-xs font-medium text-slate-600 dark:text-slate-400 mt-4">Feb 2025</p>
           </div>
 
-          <div class="reveal stagger-4 spotlight-card bg-white/92 dark:bg-[#07152a]/88 backdrop-blur-md border border-slate-200/90 dark:border-white/12 rounded-2xl p-6 flex flex-col justify-between shadow-md">
+          <div class="reveal stagger-4 spotlight-card bg-white/95 dark:bg-[#060d1a]/90 backdrop-blur-sm border border-slate-200 dark:border-slate-800 rounded-2xl p-6 flex flex-col justify-between shadow-sm">
             <div>
               <span class="inline-flex items-center px-2.5 py-1 rounded-md bg-blue-50 dark:bg-sky-500/20 border border-blue-200 dark:border-sky-400/35 text-xs font-semibold text-[#2563eb] dark:text-[#38bdf8] mb-3">
                 Cisco
               </span>
               <h3 class="text-base font-bold text-[#0b1f3a] dark:text-white leading-snug">Network Support and Security</h3>
             </div>
-            <p class="text-xs font-medium text-slate-600 dark:text-slate-300 mt-4">Oct 2023</p>
+            <p class="text-xs font-medium text-slate-600 dark:text-slate-400 mt-4">Oct 2023</p>
           </div>
 
-          <div class="reveal stagger-5 spotlight-card bg-white/92 dark:bg-[#07152a]/88 backdrop-blur-md border border-slate-200/90 dark:border-white/12 rounded-2xl p-6 flex flex-col justify-between shadow-md">
+          <div class="reveal stagger-5 spotlight-card bg-white/95 dark:bg-[#060d1a]/90 backdrop-blur-sm border border-slate-200 dark:border-slate-800 rounded-2xl p-6 flex flex-col justify-between shadow-sm">
             <div>
               <span class="inline-flex items-center px-2.5 py-1 rounded-md bg-blue-50 dark:bg-sky-500/20 border border-blue-200 dark:border-sky-400/35 text-xs font-semibold text-[#2563eb] dark:text-[#38bdf8] mb-3">
                 Cisco
               </span>
               <h3 class="text-base font-bold text-[#0b1f3a] dark:text-white leading-snug">Cyber Threat Management</h3>
             </div>
-            <p class="text-xs font-medium text-slate-600 dark:text-slate-300 mt-4">Oct 2023</p>
+            <p class="text-xs font-medium text-slate-600 dark:text-slate-400 mt-4">Oct 2023</p>
           </div>
 
-          <div class="reveal stagger-6 spotlight-card bg-white/92 dark:bg-[#07152a]/88 backdrop-blur-md border border-slate-200/90 dark:border-white/12 rounded-2xl p-6 flex flex-col justify-between shadow-md">
+          <div class="reveal stagger-6 spotlight-card bg-white/95 dark:bg-[#060d1a]/90 backdrop-blur-sm border border-slate-200 dark:border-slate-800 rounded-2xl p-6 flex flex-col justify-between shadow-sm">
             <div>
-              <span class="inline-flex items-center px-2.5 py-1 rounded-md bg-slate-100 dark:bg-slate-800/90 border border-slate-200 dark:border-white/15 text-xs font-semibold text-slate-700 dark:text-slate-200 mb-3">
+              <span class="inline-flex items-center px-2.5 py-1 rounded-md bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs font-semibold text-slate-700 dark:text-slate-200 mb-3">
                 Gunadarma University
               </span>
               <h3 class="text-base font-bold text-[#0b1f3a] dark:text-white leading-snug">XML Programming Language</h3>
             </div>
-            <p class="text-xs font-medium text-slate-600 dark:text-slate-300 mt-4">Mar 2017</p>
+            <p class="text-xs font-medium text-slate-600 dark:text-slate-400 mt-4">Mar 2017</p>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- Education Section -->
-    <section id="education" class="py-16 sm:py-20 scroll-mt-16">
-      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="section-divider" aria-hidden="true"></div>
+
+    <!-- Education Section (Subtle Grid) -->
+    <section id="education" class="relative overflow-hidden py-16 sm:py-20 bg-white dark:bg-[#060d1a] bg-tech-grid scroll-mt-16">
+      <div class="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="reveal mb-8">
           <p class="text-xs font-bold uppercase tracking-widest text-[#2563eb] dark:text-[#38bdf8] mb-2">Academic Background</p>
           <h2 class="font-display text-2xl sm:text-3xl font-bold text-[#0b1f3a] dark:text-white tracking-tight">Education</h2>
         </div>
 
-        <div class="reveal spotlight-card bg-white/92 dark:bg-[#07152a]/88 backdrop-blur-md border border-slate-200/90 dark:border-white/12 rounded-2xl p-6 sm:p-8 shadow-md flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+        <div class="reveal spotlight-card bg-slate-50/90 dark:bg-[#091529]/85 backdrop-blur-sm border border-slate-200 dark:border-slate-800 rounded-2xl p-6 sm:p-8 shadow-sm flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
           <div class="flex items-start gap-4">
             <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-[#0b1f3a] to-[#2563eb] dark:from-[#0ea5e9] dark:to-[#2563eb] text-white flex items-center justify-center shrink-0">
               <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
@@ -1008,14 +1076,14 @@
             </div>
             <div>
               <h3 class="text-lg font-bold text-[#0b1f3a] dark:text-white">Gunadarma University</h3>
-              <p class="text-sm font-medium text-slate-600 dark:text-slate-300 mt-0.5">Bachelor of Computer Science &middot; Depok</p>
+              <p class="text-sm font-medium text-slate-600 dark:text-slate-400 mt-0.5">Bachelor of Computer Science &middot; Depok</p>
             </div>
           </div>
           <div class="flex flex-wrap items-center gap-2 sm:justify-end">
             <span class="px-3 py-1.5 rounded-full bg-blue-50 dark:bg-sky-500/20 border border-blue-200 dark:border-sky-400/35 text-[#2563eb] dark:text-[#38bdf8] text-xs font-semibold">
               GPA: 3.14 / 4.00
             </span>
-            <span class="px-3 py-1.5 rounded-full bg-slate-100 dark:bg-slate-800/90 border border-slate-200 dark:border-white/15 text-slate-700 dark:text-slate-200 text-xs font-semibold">
+            <span class="px-3 py-1.5 rounded-full bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 text-xs font-semibold">
               2014 &ndash; 2018
             </span>
           </div>
@@ -1023,10 +1091,14 @@
       </div>
     </section>
 
-    <!-- Contact Section & Footer -->
-    <section id="contact" class="py-16 sm:py-24 border-t border-slate-200/70 dark:border-white/10 scroll-mt-16">
-      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="reveal bg-[#0b1f3a]/95 dark:bg-[#07152a]/90 backdrop-blur-md border border-slate-700/60 dark:border-white/15 rounded-3xl p-8 sm:p-12 shadow-xl text-white">
+    <div class="section-divider" aria-hidden="true"></div>
+
+    <!-- Contact Section & Footer (Dot Matrix + Ambient Glow Orb) -->
+    <section id="contact" class="relative overflow-hidden py-16 sm:py-24 bg-slate-50 dark:bg-[#091529] bg-tech-dots scroll-mt-16">
+      <div class="ambient-orb ambient-orb-blue w-96 h-96 top-6 left-1/2 -translate-x-1/2" aria-hidden="true"></div>
+
+      <div class="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="reveal bg-[#0b1f3a] dark:bg-[#060d1a]/95 border border-slate-700/60 dark:border-slate-800 rounded-3xl p-8 sm:p-12 shadow-xl text-white">
           <div class="max-w-2xl">
             <p class="text-xs font-bold uppercase tracking-widest text-[#38bdf8] mb-3">Contact</p>
             <h2 class="font-display text-3xl sm:text-4xl font-extrabold tracking-tight leading-tight mb-4">
@@ -1062,8 +1134,8 @@
         </div>
 
         <footer class="w-full max-w-6xl mx-auto">
-          <div class="w-full pt-8 mt-10 border-t border-slate-300/70 dark:border-white/15 flex items-center justify-center text-center">
-            <p class="w-full text-center text-sm text-slate-700 dark:text-slate-300 tracking-wide">&copy; 2026 Abdul Aziz Mutaqien. All rights reserved.</p>
+          <div class="w-full pt-8 mt-10 border-t border-slate-300 dark:border-slate-800 flex items-center justify-center text-center">
+            <p class="w-full text-center text-sm text-slate-600 dark:text-slate-400 tracking-wide">&copy; 2026 Abdul Aziz Mutaqien. All rights reserved.</p>
           </div>
         </footer>
       </div>
@@ -1185,10 +1257,10 @@
       progressBar.style.width = `${Math.min(100, Math.max(0, percent))}%`;
 
       if (scrollTop > 16) {
-        navbar.classList.add('border-slate-200', 'dark:border-white/15', 'shadow-md');
+        navbar.classList.add('border-slate-200', 'dark:border-slate-800', 'shadow-sm');
         navbar.classList.remove('border-transparent');
       } else {
-        navbar.classList.remove('border-slate-200', 'dark:border-white/15', 'shadow-md');
+        navbar.classList.remove('border-slate-200', 'dark:border-slate-800', 'shadow-sm');
         navbar.classList.add('border-transparent');
       }
 
@@ -1320,176 +1392,321 @@
       });
     });
 
-    // 2. Full-Viewport Balanced Data Center Server Racks & Blinking Switch LEDs Canvas
+    // 2. Hero-Only 3D Perspective Data Center Corridor with Softly Blinking Switch LEDs
+    const heroSection = document.getElementById('hero');
     const canvas = document.getElementById('datacenter-canvas');
     const ctx = canvas.getContext('2d');
-    let racks = [];
-    let packets = [];
+    let switchLeds = [];
     let frame = 0;
 
-    function buildDataCenter() {
+    function buildCorridorLEDs() {
       const dpr = Math.min(window.devicePixelRatio || 1, 2);
-      const w = window.innerWidth;
-      const h = window.innerHeight;
+      const w = heroSection.clientWidth || window.innerWidth;
+      const h = heroSection.clientHeight || 540;
       canvas.width = Math.max(1, Math.floor(w * dpr));
       canvas.height = Math.max(1, Math.floor(h * dpr));
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
-      racks = [];
-      packets = [];
+      switchLeds = [];
+      for (const side of [-1, 1]) {
+        const bays = 10;
+        for (let b = 0; b < bays; b++) {
+          const zNear = 0.08 + b * 0.095;
+          const rows = 9;
+          for (let r = 0; r < rows; r++) {
+            const v = 0.14 + r * 0.085;
+            const cols = 4;
+            for (let c = 0; c < cols; c++) {
+              const z = zNear + 0.015 + c * 0.018;
+              const roll = Math.random();
+              let color = '#38bdf8';
+              if (roll > 0.62 && roll <= 0.88) color = '#10b981';
+              else if (roll > 0.88) color = '#fbbf24';
 
-      const rackW = w < 640 ? 118 : 162;
-      const gap = w < 640 ? 16 : 24;
-      const cols = Math.ceil((w + rackW) / (rackW + gap));
-      const unitH = 28;
-      const unitGap = 8;
-
-      for (let c = 0; c < cols; c++) {
-        const rx = c * (rackW + gap) - 8;
-        const units = [];
-        const unitCount = Math.ceil(h / (unitH + unitGap)) + 1;
-
-        for (let u = 0; u < unitCount; u++) {
-          const uy = u * (unitH + unitGap) + 6;
-          const isSwitch = u % 2 === 0;
-          const leds = [];
-          const ledCount = isSwitch ? 12 : 6;
-          const portStartX = rx + 12;
-          const portSpacing = isSwitch ? (rackW - 26) / ledCount : 11;
-
-          for (let l = 0; l < ledCount; l++) {
-            const colorRoll = Math.random();
-            let color = '#10b981'; // emerald green
-            if (colorRoll > 0.68 && colorRoll <= 0.88) color = '#38bdf8'; // sky cyan
-            else if (colorRoll > 0.88) color = '#f59e0b'; // amber activity
-
-            leds.push({
-              x: portStartX + l * portSpacing,
-              y: uy + (isSwitch ? 8 : 13),
-              color,
-              phase: Math.random() * Math.PI * 2,
-              speed: 0.035 + Math.random() * 0.11,
-              alwaysOn: Math.random() > 0.6,
-              size: isSwitch ? 3.5 : 3.2,
-              row2: isSwitch
-            });
+              switchLeds.push({
+                side,
+                z,
+                v,
+                isWide: Math.random() > 0.72,
+                color,
+                phase: Math.random() * Math.PI * 2,
+                speed: 0.03 + Math.random() * 0.09,
+                steady: Math.random() > 0.45
+              });
+            }
           }
-          units.push({ x: rx + 6, y: uy, w: rackW - 12, h: unitH, isSwitch, leds });
         }
-
-        racks.push({ x: rx, w: rackW, units });
-      }
-
-      // Calm horizontal fiber optic traffic pulses
-      const pulseCount = w < 640 ? 10 : 18;
-      for (let i = 0; i < pulseCount; i++) {
-        packets.push({
-          x: Math.random() * w,
-          y: Math.random() * h,
-          len: 60 + Math.random() * 120,
-          speed: 0.65 + Math.random() * 1.2,
-          color: Math.random() > 0.4 ? '56, 189, 248' : '16, 185, 129',
-          alpha: 0.24 + Math.random() * 0.26
-        });
       }
     }
 
-    function renderDataCenter() {
-      const w = window.innerWidth;
-      const h = window.innerHeight;
-      ctx.clearRect(0, 0, w, h);
+    function renderCorridor() {
+      const w = heroSection.clientWidth || window.innerWidth;
+      const h = heroSection.clientHeight || 540;
       frame++;
 
-      // Subtle vertical server aisle lines
+      const vx = w >= 768 ? w * 0.62 : w * 0.5;
+      const vy = h * 0.46;
+
+      const backW = Math.min(w * 0.18, 220);
+      const backH = Math.min(h * 0.46, 250);
+      const frontHalfW = w * 0.64;
+      const frontTopY = -h * 0.34;
+      const frontBotY = h * 1.16;
+
+      function proj(side, yNorm, z) {
+        const t = Math.pow(z, 0.72);
+        const halfW = frontHalfW + (backW * 0.5 - frontHalfW) * t;
+        const topY = frontTopY + ((vy - backH * 0.5) - frontTopY) * t;
+        const botY = frontBotY + ((vy + backH * 0.5) - frontBotY) * t;
+        const x = vx + side * halfW;
+        const y = topY + (botY - topY) * yNorm;
+        return { x, y, scale: 1 - t * 0.75 };
+      }
+
+      // Base dark background
+      ctx.fillStyle = '#020712';
+      ctx.fillRect(0, 0, w, h);
+
+      // Ceiling base gradient
+      const ceilGrad = ctx.createLinearGradient(0, 0, 0, vy);
+      ceilGrad.addColorStop(0, '#02060f');
+      ceilGrad.addColorStop(1, '#081b28');
+      ctx.fillStyle = ceilGrad;
+      ctx.fillRect(0, 0, w, vy);
+
+      // Floor base gradient with muted cyan reflection
+      const flGrad = ctx.createLinearGradient(0, vy + backH * 0.4, 0, h);
+      flGrad.addColorStop(0, '#2a6c75');
+      flGrad.addColorStop(0.28, '#10353e');
+      flGrad.addColorStop(0.7, '#06151c');
+      flGrad.addColorStop(1, '#02080d');
+      ctx.beginPath();
+      ctx.moveTo(proj(-1, 1, 0).x, proj(-1, 1, 0).y);
+      ctx.lineTo(proj(1, 1, 0).x, proj(1, 1, 0).y);
+      ctx.lineTo(proj(1, 1, 1).x, proj(1, 1, 1).y);
+      ctx.lineTo(proj(-1, 1, 1).x, proj(-1, 1, 1).y);
+      ctx.closePath();
+      ctx.fillStyle = flGrad;
+      ctx.fill();
+
+      // Perforated raised-floor tiles & perspective seams
       ctx.save();
-      ctx.strokeStyle = 'rgba(56, 189, 248, 0.08)';
-      ctx.lineWidth = 1;
-      for (let x = 0; x < w; x += 64) {
+      const tileRows = 8;
+      for (let i = 0; i < tileRows; i++) {
+        const z1 = i / tileRows;
+        const z2 = (i + 1) / tileRows;
+        const pL1 = proj(-1, 1, z1);
+        const pR1 = proj(1, 1, z1);
+
+        ctx.strokeStyle = 'rgba(2, 10, 16, 0.55)';
+        ctx.lineWidth = 1.2;
         ctx.beginPath();
-        ctx.moveTo(x, 0);
-        ctx.lineTo(x, h);
+        ctx.moveTo(pL1.x, pL1.y);
+        ctx.lineTo(pR1.x, pR1.y);
+        ctx.stroke();
+
+        for (const lane of [-0.62, -0.32, 0.32, 0.62]) {
+          const steps = 4;
+          for (let s = 0; s < steps; s++) {
+            const f1 = z1 + (z2 - z1) * (0.14 + s * 0.2);
+            const f2 = z1 + (z2 - z1) * (0.24 + s * 0.2);
+            const aL = proj(lane - 0.11, 1, f1);
+            const aR = proj(lane + 0.11, 1, f1);
+            const bR = proj(lane + 0.11, 1, f2);
+            const bL = proj(lane - 0.11, 1, f2);
+            ctx.fillStyle = `rgba(2, 9, 14, ${0.42 + (1 - z1) * 0.22})`;
+            ctx.beginPath();
+            ctx.moveTo(aL.x, aL.y);
+            ctx.lineTo(aR.x, aR.y);
+            ctx.lineTo(bR.x, bR.y);
+            ctx.lineTo(bL.x, bL.y);
+            ctx.closePath();
+            ctx.fill();
+          }
+        }
+      }
+      for (const frac of [-0.5, 0, 0.5]) {
+        const pf = proj(frac, 1, 0);
+        const pb = proj(frac, 1, 1);
+        ctx.strokeStyle = 'rgba(2, 10, 16, 0.5)';
+        ctx.lineWidth = 1.1;
+        ctx.beginPath();
+        ctx.moveTo(pf.x, pf.y);
+        ctx.lineTo(pb.x, pb.y);
         ctx.stroke();
       }
       ctx.restore();
 
-      // Draw clean, visible server racks, switches & glowing LEDs
-      for (const rack of racks) {
-        ctx.fillStyle = 'rgba(7, 17, 34, 0.76)';
-        ctx.fillRect(rack.x, 0, rack.w, h);
-        ctx.strokeStyle = 'rgba(56, 189, 248, 0.22)';
-        ctx.lineWidth = 1;
-        ctx.strokeRect(rack.x + 0.5, 0, rack.w - 1, h);
+      // Overhead recessed ceiling light panels
+      const lightCount = 6;
+      for (let i = 0; i < lightCount; i++) {
+        const z1 = 0.08 + i * 0.14;
+        const z2 = z1 + 0.065;
+        const l1 = proj(-0.34, 0.02, z1);
+        const r1 = proj(0.34, 0.02, z1);
+        const r2 = proj(0.34, 0.02, z2);
+        const l2 = proj(-0.34, 0.02, z2);
 
-        for (const u of rack.units) {
-          ctx.fillStyle = 'rgba(13, 28, 54, 0.90)';
-          ctx.fillRect(u.x, u.y, u.w, u.h);
-          ctx.strokeStyle = 'rgba(148, 163, 184, 0.26)';
-          ctx.strokeRect(u.x + 0.5, u.y + 0.5, u.w - 1, u.h - 1);
-
-          if (u.isSwitch) {
-            ctx.fillStyle = 'rgba(2, 6, 23, 0.9)';
-            ctx.fillRect(u.x + 4, u.y + 4, u.w - 10, 20);
-          } else {
-            ctx.fillStyle = 'rgba(51, 65, 85, 0.65)';
-            for (let gx = u.x + 86; gx < u.x + u.w - 8; gx += 6) {
-              ctx.fillRect(gx, u.y + 6, 3, u.h - 12);
-            }
-          }
-
-          for (const led of u.leds) {
-            const pulse = 0.5 + 0.5 * Math.sin(frame * led.speed + led.phase);
-            const alpha = led.alwaysOn ? (0.58 + pulse * 0.35) : (pulse > 0.4 ? Math.min(0.95, pulse + 0.12) : 0.12);
-
-            if (alpha > 0.3) {
-              ctx.save();
-              ctx.shadowBlur = 9;
-              ctx.shadowColor = led.color;
-              ctx.globalAlpha = Math.min(0.95, alpha);
-              ctx.fillStyle = led.color;
-              ctx.fillRect(led.x, led.y, led.size, led.size);
-              if (led.row2 && pulse > 0.48) {
-                ctx.fillRect(led.x, led.y + 7, led.size, led.size);
-              }
-              ctx.restore();
-            } else {
-              ctx.globalAlpha = 0.24;
-              ctx.fillStyle = '#475569';
-              ctx.fillRect(led.x, led.y, led.size, led.size);
-              ctx.globalAlpha = 1;
-            }
-          }
-        }
-      }
-
-      // Draw smooth fiber optic data pulses
-      for (const p of packets) {
-        p.x += p.speed;
-        if (p.x - p.len > w) {
-          p.x = -p.len;
-          p.y = Math.random() * h;
-        }
-        const grad = ctx.createLinearGradient(p.x - p.len, p.y, p.x, p.y);
-        grad.addColorStop(0, `rgba(${p.color}, 0)`);
-        grad.addColorStop(1, `rgba(${p.color}, ${p.alpha})`);
+        const brightness = 0.26 + (i / lightCount) * 0.22;
         ctx.save();
-        ctx.shadowBlur = 6;
-        ctx.shadowColor = `rgba(${p.color}, 0.55)`;
-        ctx.strokeStyle = grad;
-        ctx.lineWidth = 1.75;
+        ctx.shadowBlur = 14;
+        ctx.shadowColor = 'rgba(148, 226, 235, 0.28)';
+        ctx.fillStyle = `rgba(186, 230, 235, ${brightness})`;
         ctx.beginPath();
-        ctx.moveTo(p.x - p.len, p.y);
-        ctx.lineTo(p.x, p.y);
-        ctx.stroke();
+        ctx.moveTo(l1.x, l1.y);
+        ctx.lineTo(r1.x, r1.y);
+        ctx.lineTo(r2.x, r2.y);
+        ctx.lineTo(l2.x, l2.y);
+        ctx.closePath();
+        ctx.fill();
         ctx.restore();
       }
 
-      requestAnimationFrame(renderDataCenter);
+      // Back Wall Modern Sliding Data Center Glass Door (Vertical handles, no cross bar)
+      const dTL = proj(-1, 0, 1);
+      const dTR = proj(1, 0, 1);
+      const dBL = proj(-1, 1, 1);
+      const doorW = dTR.x - dTL.x;
+      const doorH = dBL.y - dTL.y;
+
+      const doorGlow = ctx.createRadialGradient(vx, vy + doorH * 0.12, 6, vx, vy, doorW * 1.4);
+      doorGlow.addColorStop(0, 'rgba(145, 210, 222, 0.44)');
+      doorGlow.addColorStop(0.55, 'rgba(30, 88, 102, 0.24)');
+      doorGlow.addColorStop(1, 'rgba(2, 8, 16, 0)');
+      ctx.fillStyle = doorGlow;
+      ctx.fillRect(vx - doorW * 1.5, vy - doorH * 0.8, doorW * 3, doorH * 2);
+
+      // Door frame & frosted glass panels
+      const innerPadX = doorW * 0.22;
+      const innerTop = dTL.y + doorH * 0.16;
+      const innerH = doorH * 0.84;
+      const innerW = doorW - innerPadX * 2;
+      const doorLeft = dTL.x + innerPadX;
+
+      const doorGrad = ctx.createLinearGradient(0, innerTop, 0, innerTop + innerH);
+      doorGrad.addColorStop(0, 'rgba(148, 186, 200, 0.36)');
+      doorGrad.addColorStop(0.55, 'rgba(170, 210, 224, 0.46)');
+      doorGrad.addColorStop(1, 'rgba(98, 152, 168, 0.34)');
+      ctx.fillStyle = doorGrad;
+      ctx.fillRect(doorLeft, innerTop, innerW, innerH);
+
+      // Subtle frosted privacy lower kickplate
+      ctx.fillStyle = 'rgba(12, 28, 44, 0.42)';
+      ctx.fillRect(doorLeft, innerTop + innerH * 0.86, innerW, innerH * 0.14);
+
+      // Outer brushed frame and thin center seam
+      ctx.strokeStyle = 'rgba(6, 18, 28, 0.88)';
+      ctx.lineWidth = Math.max(2, doorW * 0.022);
+      ctx.strokeRect(doorLeft, innerTop, innerW, innerH);
+
+      ctx.lineWidth = Math.max(1.5, doorW * 0.014);
+      ctx.beginPath();
+      ctx.moveTo(vx, innerTop);
+      ctx.lineTo(vx, innerTop + innerH);
+      ctx.stroke();
+
+      // Modern VERTICAL brushed-steel pull handles on each side (no horizontal cross)
+      const handleH = Math.max(16, innerH * 0.18);
+      const handleW = Math.max(2.5, doorW * 0.016);
+      const handleOffset = Math.max(6, innerW * 0.08);
+      const handleY = innerTop + innerH * 0.44;
+      ctx.fillStyle = 'rgba(12, 24, 38, 0.88)';
+      ctx.fillRect(vx - handleOffset - handleW, handleY, handleW, handleH);
+      ctx.fillRect(vx + handleOffset, handleY, handleW, handleH);
+
+      // Subtle highlight edge on vertical handles
+      ctx.fillStyle = 'rgba(186, 230, 253, 0.28)';
+      ctx.fillRect(vx - handleOffset - handleW, handleY, 1, handleH);
+      ctx.fillRect(vx + handleOffset, handleY, 1, handleH);
+
+      // Access Control Keypad / Card Reader next to the door
+      const padX = doorLeft + innerW + Math.max(5, doorW * 0.045);
+      const padY = innerTop + innerH * 0.46;
+      const padW = Math.max(6, doorW * 0.04);
+      const padH = Math.max(11, innerH * 0.075);
+      ctx.fillStyle = 'rgba(10, 22, 36, 0.92)';
+      ctx.fillRect(padX, padY, padW, padH);
+      ctx.fillStyle = 'rgba(16, 185, 129, 0.9)'; // tiny green "secured" LED
+      ctx.fillRect(padX + padW * 0.3, padY + padH * 0.22, padW * 0.4, Math.max(1.5, padH * 0.14));
+
+      // Left & Right Server Rack Walls
+      for (const side of [-1, 1]) {
+        const wGrad = ctx.createLinearGradient(proj(side, 0.5, 0).x, 0, proj(side, 0.5, 1).x, 0);
+        wGrad.addColorStop(0, '#020811');
+        wGrad.addColorStop(0.65, '#041220');
+        wGrad.addColorStop(1, '#08202c');
+        ctx.beginPath();
+        ctx.moveTo(proj(side, 0, 0).x, proj(side, 0, 0).y);
+        ctx.lineTo(proj(side, 0, 1).x, proj(side, 0, 1).y);
+        ctx.lineTo(proj(side, 1, 1).x, proj(side, 1, 1).y);
+        ctx.lineTo(proj(side, 1, 0).x, proj(side, 1, 0).y);
+        ctx.closePath();
+        ctx.fillStyle = wGrad;
+        ctx.fill();
+
+        const bays = 10;
+        for (let b = 0; b <= bays; b++) {
+          const z = b / bays;
+          const pTop = proj(side, 0.05, z);
+          const pBot = proj(side, 0.99, z);
+          ctx.strokeStyle = `rgba(125, 200, 215, ${0.14 + z * 0.14})`;
+          ctx.lineWidth = Math.max(0.8, 2.2 * (1 - z * 0.6));
+          ctx.beginPath();
+          ctx.moveTo(pTop.x, pTop.y);
+          ctx.lineTo(pBot.x, pBot.y);
+          ctx.stroke();
+
+          if (b < bays) {
+            const zNext = (b + 1) / bays;
+            for (let s = 1; s < 5; s++) {
+              const yn = 0.05 + (0.94 * s) / 5;
+              const a = proj(side, yn, z);
+              const c = proj(side, yn, zNext);
+              ctx.strokeStyle = 'rgba(56, 189, 248, 0.10)';
+              ctx.lineWidth = 0.9;
+              ctx.beginPath();
+              ctx.moveTo(a.x, a.y);
+              ctx.lineTo(c.x, c.y);
+              ctx.stroke();
+            }
+          }
+        }
+      }
+
+      // Glowing & Blinking Switch LEDs along the left & right server racks
+      for (const led of switchLeds) {
+        const pt = proj(led.side, led.v, led.z);
+        const pulse = 0.5 + 0.5 * Math.sin(frame * led.speed + led.phase);
+        const alpha = led.steady
+          ? (0.48 + pulse * 0.44)
+          : (pulse > 0.42 ? pulse * 0.92 : 0.10);
+
+        const lw = (led.isWide ? 9.5 : 3.2) * pt.scale;
+        const lh = 2.6 * pt.scale;
+
+        if (alpha > 0.25) {
+          ctx.save();
+          ctx.shadowBlur = 7 * pt.scale;
+          ctx.shadowColor = led.color;
+          ctx.globalAlpha = Math.min(0.95, alpha);
+          ctx.fillStyle = led.color;
+          ctx.fillRect(pt.x - lw * 0.5, pt.y - lh * 0.5, lw, lh);
+          ctx.restore();
+        } else {
+          ctx.globalAlpha = 0.18;
+          ctx.fillStyle = '#334155';
+          ctx.fillRect(pt.x - lw * 0.5, pt.y - lh * 0.5, lw, lh);
+          ctx.globalAlpha = 1;
+        }
+      }
+
+      requestAnimationFrame(renderCorridor);
     }
 
-    window.addEventListener('resize', buildDataCenter);
+    window.addEventListener('resize', buildCorridorLEDs);
     window.addEventListener('load', () => {
-      buildDataCenter();
-      renderDataCenter();
+      buildCorridorLEDs();
+      renderCorridor();
     });
 
     // Interactive Lightbox Modal Controls
